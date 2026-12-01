@@ -65,6 +65,8 @@ Clear architectural separation between low-latency **online state-signal extract
 ```mermaid
 flowchart TB
     subgraph PKG_UP["Package: Upstream Contracts"]
+flowchart TB
+    subgraph PKG_UP["Package: Upstream Contracts"]
         BASE["Component: baselines Saeed<br/>arrays.npz, schema.json, val.parquet row_id,<br/>LightGBM/XGBoost baselines, results/*.json"]
         ENV["Component: joint_fsda_env Ahmed<br/>JointFSDAEnv ParallelEnv, mask [F]"]
     end
@@ -117,10 +119,11 @@ flowchart TB
     COMP_OFFLINE -.->|use| COMP_ALIGN
     COMP_OFFLINE -.->|use compute_treeshap_matrix| COMP_ONLINE
 
-    ON1 -->|global mean abs SHAP [F]| AG1
-    ON2 -->|local error SHAP [M, F]| AG2
+    ON1 -->|global mean abs SHAP F| AG1
+    ON2 -->|local error SHAP M, F| AG2
     ON3 -->|online XAI module| PPO
     COMP_OFFLINE -->|writes| ART
+
 
 ```
 
