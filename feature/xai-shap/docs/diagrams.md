@@ -64,26 +64,26 @@ Clear architectural separation between low-latency **online state-signal extract
 
 ```mermaid
 flowchart TB
-    subgraph PKG_UP["<<package>> Upstream Contracts"]
-        BASE["<<component>> baselines (Saeed)<br/>arrays.npz, schema.json, val.parquet (row_id),<br/>LightGBM/XGBoost baselines, results/*.json"]
-        ENV["<<component>> joint_fsda_env (Ahmed)<br/>JointFSDAEnv(ParallelEnv), mask [F]"]
+    subgraph PKG_UP["Package: Upstream Contracts"]
+        BASE["Component: baselines Saeed<br/>arrays.npz, schema.json, val.parquet row_id,<br/>LightGBM/XGBoost baselines, results/*.json"]
+        ENV["Component: joint_fsda_env Ahmed<br/>JointFSDAEnv ParallelEnv, mask [F]"]
     end
 
-    subgraph PKG_XAI["<<package>> xai_shap (feature/xai-shap)"]
-        subgraph COMP_BRIDGE["<<component>> bridges.py"]
-            BR1["load_baselines_bundle()"]
-            BR2["sanity_check_against_baseline_top_features()"]
-            BR3["prepare_binary_env_data()"]
+    subgraph PKG_XAI["Package: xai_shap feature/xai-shap"]
+        subgraph COMP_BRIDGE["Component: bridges.py"]
+            BR1["load_baselines_bundle"]
+            BR2["sanity_check_against_baseline_top_features"]
+            BR3["prepare_binary_env_data"]
         end
 
-        subgraph COMP_ALIGN["<<component>> alignment.py"]
+        subgraph COMP_ALIGN["Component: alignment.py"]
             AL1["validate_mask / active_feature_indices"]
             AL2["expand_subspace_vector / expand_subspace_matrix"]
-            AL3["align_sample_indices (row_id) / validate_alignment"]
+            AL3["align_sample_indices row_id / validate_alignment"]
         end
 
-        subgraph COMP_ONLINE["<<component>> online.py (Online State-Signal Extractors)"]
-            IF1(["<<interface>> ImportanceProvider<br/>(clf, X_sub, y, mask) -> [k]"])
+        subgraph COMP_ONLINE["Component: online.py Online State-Signal Extractors"]
+            IF1(["Interface: ImportanceProvider<br/>clf, X_sub, y, mask -> [k]"])
             ON1["TreeSHAPImportanceProvider"]
             ON2["LocalMisclassifiedSHAPExtractor"]
             ON3["DualRoleXAIExtractor"]
@@ -92,36 +92,36 @@ flowchart TB
             ON3 --> ON2
         end
 
-        subgraph COMP_OFFLINE["<<component>> offline.py + scripts/run_xai_diagnostics.py"]
-            OF1["compute_audit_snapshot()"]
-            OF2["plot_shap_summary_beeswarm() / plot_shap_dependence()"]
-            OF3["plot_decision_boundary_audit() / export_audit_json()"]
+        subgraph COMP_OFFLINE["Component: offline.py + scripts/run_xai_diagnostics.py"]
+            OF1["compute_audit_snapshot"]
+            OF2["plot_shap_summary_beeswarm / plot_shap_dependence"]
+            OF3["plot_decision_boundary_audit / export_audit_json"]
             OF1 --> OF2
             OF1 --> OF3
         end
     end
 
-    subgraph PKG_DOWN["<<package>> Downstream Consumers"]
-        AG1["<<component>> Agent 1: pi_FS (Shehab)<br/>Consumes global SHAP [F] in obs_FS [3F+4]"]
-        AG2["<<component>> Agent 2: pi_DA (Joseph)<br/>Consumes local misclassified SHAP [M, F]"]
-        PPO["<<component>> CTDE MARL PPO (Ziad Mostafa)<br/>Integrates DualRoleXAIExtractor"]
-        ART["<<artifact>> Offline Diagnostic Outputs<br/>Summary, Dependence, Audit PNGs + JSON"]
+    subgraph PKG_DOWN["Package: Downstream Consumers"]
+        AG1["Component: Agent 1 pi_FS Shehab<br/>Consumes global SHAP [F] in obs_FS [3F+4]"]
+        AG2["Component: Agent 2 pi_DA Joseph<br/>Consumes local misclassified SHAP [M, F]"]
+        PPO["Component: CTDE MARL PPO Ziad Mostafa<br/>Integrates DualRoleXAIExtractor"]
+        ART["Artifact: Offline Diagnostic Outputs<br/>Summary, Dependence, Audit PNGs + JSON"]
     end
 
-    BASE -->|<<flow>> frozen splits, schema, top_features| COMP_BRIDGE
-    COMP_BRIDGE -->|<<use>> BaselinesBundle| COMP_OFFLINE
-    COMP_BRIDGE -->|<<use>> binary env arrays| ENV
-    ENV -->|<<call>> importance_provider hook| IF1
+    BASE -->|flow: frozen splits, schema, top_features| COMP_BRIDGE
+    COMP_BRIDGE -->|use BaselinesBundle| COMP_OFFLINE
+    COMP_BRIDGE -->|use binary env arrays| ENV
+    ENV -->|call importance_provider hook| IF1
 
-    COMP_ONLINE -.->|<<use>>| COMP_ALIGN
-    COMP_OFFLINE -.->|<<use>>| COMP_ALIGN
-    COMP_OFFLINE -.->|<<use>> compute_treeshap_matrix| COMP_ONLINE
+    COMP_ONLINE -.->|use| COMP_ALIGN
+    COMP_OFFLINE -.->|use| COMP_ALIGN
+    COMP_OFFLINE -.->|use compute_treeshap_matrix| COMP_ONLINE
 
     ON1 -->|global mean abs SHAP [F]| AG1
     ON2 -->|local error SHAP [M, F]| AG2
     ON3 -->|online XAI module| PPO
     COMP_OFFLINE -->|writes| ART
-```
+
 
 ---
 
