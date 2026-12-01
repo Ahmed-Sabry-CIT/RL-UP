@@ -1,0 +1,12 @@
+# XAI Integration & Diagnostics dependencies (component: feature/xai-shap)
+# Python 3.10+ ; install with: pip install -r requirements.txt
+numpy>=1.26
+pandas>=2.2
+scikit-learn>=1.4
+lightgbm>=4.3
+xgboost>=2.0
+shap>=0.45
+matplotlib>=3.8
+seaborn>=0.13
+pytest>=8.0
+
