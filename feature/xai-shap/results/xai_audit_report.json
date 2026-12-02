@@ -1,0 +1,189 @@
+{
+  "pre_optimization": {
+    "label": "Static Baseline (demo)",
+    "n_features_active": 20,
+    "n_features_total": 20,
+    "metrics": {
+      "macro_f1": 0.7551725793288848,
+      "gmean": 0.6419795021333783,
+      "pr_auc": 0.5643111938199993
+    },
+    "top_features": [
+      {
+        "feature": "feat_19",
+        "original_index": 19,
+        "mean_abs_shap": 0.79252,
+        "share": 0.18708
+      },
+      {
+        "feature": "feat_02",
+        "original_index": 2,
+        "mean_abs_shap": 0.405379,
+        "share": 0.095693
+      },
+      {
+        "feature": "feat_14",
+        "original_index": 14,
+        "mean_abs_shap": 0.397822,
+        "share": 0.093909
+      },
+      {
+        "feature": "feat_03",
+        "original_index": 3,
+        "mean_abs_shap": 0.387003,
+        "share": 0.091355
+      },
+      {
+        "feature": "feat_12",
+        "original_index": 12,
+        "mean_abs_shap": 0.347707,
+        "share": 0.082079
+      },
+      {
+        "feature": "feat_07",
+        "original_index": 7,
+        "mean_abs_shap": 0.257656,
+        "share": 0.060821
+      },
+      {
+        "feature": "feat_18",
+        "original_index": 18,
+        "mean_abs_shap": 0.253975,
+        "share": 0.059952
+      },
+      {
+        "feature": "feat_04",
+        "original_index": 4,
+        "mean_abs_shap": 0.240281,
+        "share": 0.05672
+      },
+      {
+        "feature": "feat_08",
+        "original_index": 8,
+        "mean_abs_shap": 0.138592,
+        "share": 0.032716
+      },
+      {
+        "feature": "feat_06",
+        "original_index": 6,
+        "mean_abs_shap": 0.133344,
+        "share": 0.031477
+      },
+      {
+        "feature": "feat_17",
+        "original_index": 17,
+        "mean_abs_shap": 0.122538,
+        "share": 0.028926
+      },
+      {
+        "feature": "feat_13",
+        "original_index": 13,
+        "mean_abs_shap": 0.120973,
+        "share": 0.028557
+      },
+      {
+        "feature": "feat_16",
+        "original_index": 16,
+        "mean_abs_shap": 0.110919,
+        "share": 0.026183
+      },
+      {
+        "feature": "feat_09",
+        "original_index": 9,
+        "mean_abs_shap": 0.088146,
+        "share": 0.020808
+      },
+      {
+        "feature": "feat_00",
+        "original_index": 0,
+        "mean_abs_shap": 0.086463,
+        "share": 0.02041
+      }
+    ]
+  },
+  "post_optimization": {
+    "label": "Post-Optimization (demo)",
+    "n_features_active": 11,
+    "n_features_total": 20,
+    "feature_reduction_pct": 45.0,
+    "metrics": {
+      "macro_f1": 0.7848989834742284,
+      "gmean": 0.6884463184107628,
+      "pr_auc": 0.5926973768155029
+    },
+    "top_features": [
+      {
+        "feature": "feat_19",
+        "original_index": 19,
+        "mean_abs_shap": 0.821391,
+        "share": 0.201398
+      },
+      {
+        "feature": "feat_02",
+        "original_index": 2,
+        "mean_abs_shap": 0.503665,
+        "share": 0.123494
+      },
+      {
+        "feature": "feat_03",
+        "original_index": 3,
+        "mean_abs_shap": 0.469352,
+        "share": 0.115081
+      },
+      {
+        "feature": "feat_14",
+        "original_index": 14,
+        "mean_abs_shap": 0.46919,
+        "share": 0.115041
+      },
+      {
+        "feature": "feat_12",
+        "original_index": 12,
+        "mean_abs_shap": 0.381998,
+        "share": 0.093662
+      },
+      {
+        "feature": "feat_07",
+        "original_index": 7,
+        "mean_abs_shap": 0.326359,
+        "share": 0.08002
+      },
+      {
+        "feature": "feat_18",
+        "original_index": 18,
+        "mean_abs_shap": 0.324225,
+        "share": 0.079497
+      },
+      {
+        "feature": "feat_04",
+        "original_index": 4,
+        "mean_abs_shap": 0.26966,
+        "share": 0.066118
+      },
+      {
+        "feature": "feat_08",
+        "original_index": 8,
+        "mean_abs_shap": 0.205922,
+        "share": 0.05049
+      },
+      {
+        "feature": "feat_17",
+        "original_index": 17,
+        "mean_abs_shap": 0.163029,
+        "share": 0.039973
+      },
+      {
+        "feature": "feat_06",
+        "original_index": 6,
+        "mean_abs_shap": 0.143664,
+        "share": 0.035225
+      }
+    ]
+  },
+  "misclassified_local_shap": {
+    "n_total_val": 600,
+    "n_misclassified": 31,
+    "n_minority_misclassified": 25,
+    "explained_samples": 31
+  }
+}

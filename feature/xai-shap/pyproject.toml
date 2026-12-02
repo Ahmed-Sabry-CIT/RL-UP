@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "xai-shap"
+version = "0.1.0"
+description = "Explainability-guided TreeSHAP online signal extraction and offline audit diagnostics for Joint FS+DA MARL"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.26",
+    "scikit-learn>=1.4",
+    "matplotlib>=3.8",
+]
+
+[project.optional-dependencies]
+full = [
+    "shap>=0.45",
+    "lightgbm>=4.3",
+    "xgboost>=2.0",
+    "pandas>=2.2",
+    "seaborn>=0.13",
+]
+dev = [
+    "pytest>=8.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
