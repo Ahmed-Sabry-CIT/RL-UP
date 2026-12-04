@@ -1,0 +1,11 @@
+﻿data              : ..\..\data\processed\fraud  (F=30, obs=94, action=30)
+importance backend: tree_shap
+redundancy groups : 0 (threshold 0.9)
+full-feature ref  : macro-F1=0.5546 G-Mean=0.6777 PR-AUC=0.2461
+full feat + DA    : macro-F1=0.8872 G-Mean=0.8644 PR-AUC=0.7496 (n_synth=85146)
+feature band      : keep 12..21 of 30 (30-60% reduction)
+heuristic mask    : 18/30 features, reduction 40.0%
+heuristic metrics : macro-F1=0.8921 G-Mean=0.8468 PR-AUC=0.7586
+torch actor       : 8 episodes, last return 0.725, mask 12/30 (reduction 60.0%)
+torch metrics     : macro-F1=0.8987 G-Mean=0.8586 PR-AUC=0.7325 retained-SHAP=86.8%
+artefacts         : results\fraud\agent1_fs_report.json, results\fraud\feature_selection_trace.csv, results\fraud\pi_fs_selection.png

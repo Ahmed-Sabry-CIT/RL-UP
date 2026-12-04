@@ -1,0 +1,410 @@
+{
+  "component": "feature/agent1-fs",
+  "owner": "Shehab Hossam El-Din Helmy Mohamed (931230153)",
+  "data_source": "demo",
+  "n_features": 20,
+  "class_balance_train": {
+    "majority": 845,
+    "minority": 115
+  },
+  "observation_dim": 64,
+  "action_dim": 20,
+  "importance_backend": "tree_shap",
+  "baseline_full_features": {
+    "macro_f1": 0.5395081109366824,
+    "gmean": 0.31625360478519554,
+    "pr_auc": 0.2562988264838984
+  },
+  "full_features_with_da": {
+    "macro_f1": 0.6159029649595688,
+    "gmean": 0.5327944382072133,
+    "pr_auc": 0.2654879357033082,
+    "d_syn": 0.08686799501867995,
+    "n_synth": 365
+  },
+  "keep_band": {
+    "min": 8,
+    "max": 14,
+    "min_reduction": 0.30000000000000004,
+    "max_reduction": 0.6
+  },
+  "redundancy": {
+    "metric": "mean_abs_pearson_with_other_features",
+    "threshold": 0.9,
+    "n_features": 20,
+    "n_groups": 4,
+    "groups": [
+      [
+        1,
+        5,
+        9
+      ],
+      [
+        0,
+        8
+      ],
+      [
+        2,
+        10
+      ],
+      [
+        3,
+        11
+      ]
+    ],
+    "group_names": [
+      [
+        "f1",
+        "f5",
+        "f9"
+      ],
+      [
+        "f0",
+        "f8"
+      ],
+      [
+        "f2",
+        "f10"
+      ],
+      [
+        "f3",
+        "f11"
+      ]
+    ],
+    "most_redundant": [
+      {
+        "index": 1,
+        "name": "f1",
+        "redundancy": 0.4619600474834442
+      },
+      {
+        "index": 9,
+        "name": "f9",
+        "redundancy": 0.4608011841773987
+      },
+      {
+        "index": 5,
+        "name": "f5",
+        "redundancy": 0.45470044016838074
+      },
+      {
+        "index": 3,
+        "name": "f3",
+        "redundancy": 0.44636276364326477
+      },
+      {
+        "index": 11,
+        "name": "f11",
+        "redundancy": 0.44511792063713074
+      },
+      {
+        "index": 17,
+        "name": "f17",
+        "redundancy": 0.4446421265602112
+      },
+      {
+        "index": 13,
+        "name": "f13",
+        "redundancy": 0.44075214862823486
+      },
+      {
+        "index": 15,
+        "name": "f15",
+        "redundancy": 0.4387716054916382
+      }
+    ]
+  },
+  "heuristic": {
+    "policy": "HeuristicFeaturePolicy",
+    "steps": 5,
+    "done_reason": "truncated",
+    "final_mask": [
+      0,
+      0,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      1
+    ],
+    "n_selected": 12,
+    "feature_reduction": 0.4,
+    "macro_f1": 0.5283148224324694,
+    "gmean": 0.35519629213814213,
+    "pr_auc": 0.3085478282365616,
+    "subspace": {
+      "n_features": 20,
+      "n_selected": 12,
+      "feature_reduction": 0.4,
+      "selected_indices": [
+        2,
+        3,
+        5,
+        6,
+        7,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        19
+      ],
+      "selected_names": [
+        "f2",
+        "f3",
+        "f5",
+        "f6",
+        "f7",
+        "f11",
+        "f12",
+        "f13",
+        "f14",
+        "f15",
+        "f16",
+        "f19"
+      ],
+      "retained_variance": 0.6024314322178739,
+      "retained_importance": 0.7657383316541525
+    },
+    "prunable_redundant_features": [
+      1,
+      3,
+      8,
+      9,
+      10
+    ]
+  },
+  "torch_actor": {
+    "trained": true,
+    "episodes": 8,
+    "history": [
+      {
+        "episode": 1,
+        "steps": 5,
+        "return": -0.5793857166799296,
+        "mean_reward": -0.11587714333598591,
+        "final_f1": 0.5754716981132075,
+        "final_feature_reduction": 0.35,
+        "policy_loss": 0.14558909833431244,
+        "entropy": 13.00830364227295
+      },
+      {
+        "episode": 2,
+        "steps": 5,
+        "return": -0.7317889109785561,
+        "mean_reward": -0.14635778219571122,
+        "final_f1": 0.5523581135091926,
+        "final_feature_reduction": 0.44999999999999996,
+        "policy_loss": 0.17670989036560059,
+        "entropy": 13.136181831359863
+      },
+      {
+        "episode": 3,
+        "steps": 5,
+        "return": -0.7223287408809969,
+        "mean_reward": -0.14446574817619937,
+        "final_f1": 0.5918875202189872,
+        "final_feature_reduction": 0.44999999999999996,
+        "policy_loss": -0.11336259543895721,
+        "entropy": 13.233670234680176
+      },
+      {
+        "episode": 4,
+        "steps": 5,
+        "return": -0.14571305398311873,
+        "mean_reward": -0.029142610796623745,
+        "final_f1": 0.6317033719049396,
+        "final_feature_reduction": 0.55,
+        "policy_loss": 0.2945224642753601,
+        "entropy": 13.074209213256836
+      },
+      {
+        "episode": 5,
+        "steps": 5,
+        "return": -0.45251905451538704,
+        "mean_reward": -0.09050381090307741,
+        "final_f1": 0.6150084119096991,
+        "final_feature_reduction": 0.44999999999999996,
+        "policy_loss": 0.5703737139701843,
+        "entropy": 13.230868339538574
+      },
+      {
+        "episode": 6,
+        "steps": 5,
+        "return": -0.5816201516032197,
+        "mean_reward": -0.11632403032064394,
+        "final_f1": 0.6,
+        "final_feature_reduction": 0.4,
+        "policy_loss": -0.23387295007705688,
+        "entropy": 13.307319641113281
+      },
+      {
+        "episode": 7,
+        "steps": 5,
+        "return": -0.5858283788140399,
+        "mean_reward": -0.11716567576280798,
+        "final_f1": 0.6038487861830186,
+        "final_feature_reduction": 0.55,
+        "policy_loss": 0.07512874901294708,
+        "entropy": 13.354253768920898
+      },
+      {
+        "episode": 8,
+        "steps": 5,
+        "return": -0.5098585425404372,
+        "mean_reward": -0.10197170850808743,
+        "final_f1": 0.5719795943760109,
+        "final_feature_reduction": 0.35,
+        "policy_loss": -0.7750018239021301,
+        "entropy": 13.344637870788574
+      }
+    ],
+    "greedy_mask": [
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      1
+    ],
+    "subspace": {
+      "n_features": 20,
+      "n_selected": 10,
+      "feature_reduction": 0.5,
+      "selected_indices": [
+        2,
+        5,
+        6,
+        7,
+        12,
+        13,
+        14,
+        15,
+        16,
+        19
+      ],
+      "selected_names": [
+        "f2",
+        "f5",
+        "f6",
+        "f7",
+        "f12",
+        "f13",
+        "f14",
+        "f15",
+        "f16",
+        "f19"
+      ],
+      "retained_variance": 0.501975951203741,
+      "retained_importance": 0.6841610681855639
+    },
+    "rollout": {
+      "steps": 5,
+      "done_reason": "truncated",
+      "final_mask": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1
+      ],
+      "n_selected": 10,
+      "feature_reduction": 0.5,
+      "macro_f1": 0.5902228612508986,
+      "gmean": 0.4723088671182132,
+      "pr_auc": 0.2527230031878429
+    }
+  },
+  "selected": {
+    "policy": "torch_actor",
+    "mask": [
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      1
+    ],
+    "names": [
+      "f2",
+      "f5",
+      "f6",
+      "f7",
+      "f12",
+      "f13",
+      "f14",
+      "f15",
+      "f16",
+      "f19"
+    ],
+    "n_selected": 10,
+    "feature_reduction": 0.5,
+    "macro_f1": 0.5902228612508986,
+    "gmean": 0.4723088671182132,
+    "pr_auc": 0.2527230031878429,
+    "retained_baseline_importance": 0.6841610707342625,
+    "delta_vs_baseline": {
+      "macro_f1": 0.05071475031421624,
+      "gmean": 0.15605526233301764,
+      "pr_auc": -0.0035758232960554914
+    }
+  },
+  "elapsed_seconds": 12.43
+}

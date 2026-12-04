@@ -1,0 +1,11 @@
+﻿data              : demo  (F=20, obs=64, action=20)
+importance backend: tree_shap
+redundancy groups : 4 (threshold 0.9)
+full-feature ref  : macro-F1=0.5395 G-Mean=0.3163 PR-AUC=0.2563
+full feat + DA    : macro-F1=0.6159 G-Mean=0.5328 PR-AUC=0.2655 (n_synth=365)
+feature band      : keep 8..14 of 20 (30-60% reduction)
+heuristic mask    : 12/20 features, reduction 40.0%
+heuristic metrics : macro-F1=0.5283 G-Mean=0.3552 PR-AUC=0.3085
+torch actor       : 8 episodes, last return -0.510, mask 10/20 (reduction 50.0%)
+torch metrics     : macro-F1=0.5902 G-Mean=0.4723 PR-AUC=0.2527 retained-SHAP=68.4%
+artefacts         : results\agent1_fs_report.json, results\feature_selection_trace.csv, results\pi_fs_selection.png
