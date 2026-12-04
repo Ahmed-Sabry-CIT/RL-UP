@@ -1,0 +1,15 @@
+﻿D:\RL-UP\.venv\lib\site-packages\numpy\lib\function_base.py:2897: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[:, None]
+D:\RL-UP\.venv\lib\site-packages\numpy\lib\function_base.py:2898: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[None, :]
+data              : ..\..\data\processed\healthcare  (F=92, obs=280, action=92)
+importance backend: tree_shap
+redundancy groups : 19 (threshold 0.9)
+full-feature ref  : macro-F1=0.4752 G-Mean=0.0696 PR-AUC=0.2116
+full feat + DA    : macro-F1=0.4704 G-Mean=0.0000 PR-AUC=0.1909 (n_synth=23716)
+feature band      : keep 37..64 of 92 (30-60% reduction)
+heuristic mask    : 55/92 features, reduction 40.2%
+heuristic metrics : macro-F1=0.4722 G-Mean=0.0420 PR-AUC=0.1882
+torch actor       : 6 episodes, last return -1.080, mask 37/92 (reduction 59.8%)
+torch metrics     : macro-F1=0.4735 G-Mean=0.0555 PR-AUC=0.1842 retained-SHAP=91.7%
+artefacts         : results\healthcare\agent1_fs_report.json, results\healthcare\feature_selection_trace.csv, results\healthcare\pi_fs_selection.png

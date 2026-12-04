@@ -1,0 +1,15 @@
+﻿D:\RL-UP\.venv\lib\site-packages\numpy\lib\function_base.py:2897: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[:, None]
+D:\RL-UP\.venv\lib\site-packages\numpy\lib\function_base.py:2898: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[None, :]
+data              : ..\..\data\processed\network  (F=59, obs=181, action=59)
+importance backend: tree_shap
+redundancy groups : 3 (threshold 0.9)
+full-feature ref  : macro-F1=0.6815 G-Mean=0.8524 PR-AUC=0.2099
+full feat + DA    : macro-F1=0.8043 G-Mean=0.7976 PR-AUC=0.6482 (n_synth=37760)
+feature band      : keep 24..41 of 59 (31-59% reduction)
+heuristic mask    : 35/59 features, reduction 40.7%
+heuristic metrics : macro-F1=0.7306 G-Mean=0.7384 PR-AUC=0.4402
+torch actor       : 6 episodes, last return 0.423, mask 24/59 (reduction 59.3%)
+torch metrics     : macro-F1=0.7082 G-Mean=0.6741 PR-AUC=0.4127 retained-SHAP=99.3%
+artefacts         : results\network\agent1_fs_report.json, results\network\feature_selection_trace.csv, results\network\pi_fs_selection.png

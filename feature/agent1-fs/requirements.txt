@@ -1,0 +1,15 @@
+# Agent 1 (pi_FS) — component: feature/agent1-fs
+# Python 3.10+
+numpy>=1.26,<2
+scikit-learn>=1.4,<2
+pytest>=8.0
+matplotlib>=3.8
+# The learned pi_FS actor and the REINFORCE warm-start (CPU wheel is enough):
+torch>=2.1
+# The environment this agent acts in (Ahmed's component, merged in src/joint_fsda_env):
+gymnasium>=1.0,<2
+pettingzoo>=1.24,<2
+# TreeSHAP global importance (Ziad Khaled's feature/xai-shap provider).
+# Without these the component falls back to model gain importance.
+shap>=0.45
+lightgbm>=4.3
