@@ -1,0 +1,18 @@
+@startuml
+title CTDE communication — numbered messages
+object "trainer : Trainer" as T
+object "fs : FeatureSelectionActor" as F
+object "da : DAPolicyNetwork" as D
+object "env : IntegratedEnv" as E
+object "critic : ValueNetwork" as C
+object "rows : Rollout records" as B
+T --> E : 1: reset()\n4: step(joint actions)
+T --> F : 2a: local obs → sample mask
+T --> D : 2b: local obs → sample action
+T --> C : 3: V(state)\n5: V(next state)
+E --> T : 4.1: obs, reward, termination
+T --> B : 6: append transition\n7: compute GAE at batch end
+T --> F : 8a: PPO actor update
+T --> D : 8b: PPO actor update
+T --> C : 8c: value regression
+@enduml
