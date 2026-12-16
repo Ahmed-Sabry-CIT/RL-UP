@@ -1,0 +1,9 @@
+{
+  "dataset": "demo",
+  "model": "xgboost",
+  "seed": 42,
+  "updates": 1,
+  "episodes": 1,
+  "horizon": 2,
+  "output": "feature/marl-ppo/results/demo_xgboost"
+}

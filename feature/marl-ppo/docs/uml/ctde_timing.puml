@@ -1,0 +1,37 @@
+@startuml
+title Logical rollout and PPO timing (not measured wall-clock)
+robust "Local actors" as A
+robust "Environment" as E
+robust "Centralized critic" as C
+robust "Trainer / buffer" as B
+@0
+A is Ready
+E is Reset
+C is Idle
+B is Collect
+@1
+A is Sample
+E is Observe
+C is Value
+@2
+A is Idle
+E is FitAndSHAP
+C is Idle
+@3
+E is Reward
+C is Bootstrap
+@4
+E is Ready
+C is Idle
+B is Store
+@5
+B is GAE
+@6
+A is Update
+C is Update
+B is PPO
+@7
+A is Ready
+C is Idle
+B is Collect
+@enduml

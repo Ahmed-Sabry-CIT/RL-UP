@@ -1,0 +1,15 @@
+{
+  "training": {
+    "dataset": "fraud",
+    "model": "lightgbm",
+    "seed": 42,
+    "updates": 10,
+    "episodes": 4,
+    "horizon": 10,
+    "output": "feature/marl-ppo/results/full/fraud"
+  },
+  "stochastic_episodes": 8,
+  "deterministic_episodes": 1,
+  "selection": "validation Macro-F1, then G-Mean, then fewer features; reset excluded for trained modes",
+  "prior_test_seen": true
+}
