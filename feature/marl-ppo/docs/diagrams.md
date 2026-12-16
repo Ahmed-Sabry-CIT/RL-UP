@@ -1,83 +1,29 @@
 # CTDE architecture and training diagrams
 
+Static PNG previews are used below so GitHub can display the diagrams without a Mermaid renderer. SVG files and editable Mermaid sources are linked under each figure.
+
 ## 1. Deployment / system architecture (logical single-process CPU deployment)
-```mermaid
-flowchart TB
-  subgraph Runtime[Python process - decentralized actor execution]
-    FS[FS actor: 3F+4 to F logits]
-    DA[DA actor: 3K+4 to A logits]
-    ENV[JointFSDAEnv]
-    TREE[LightGBM or XGBoost]
-    SHAP[Global and local TreeSHAP]
-    FS -->|mask F| ENV
-    DA -->|method ratio cluster| ENV
-    ENV --> TREE --> SHAP --> ENV
-    ENV -->|local FS observation| FS
-    ENV -->|local DA observation| DA
-  end
-  subgraph Training[Training only]
-    C[Central critic: 3F+3K+8 to 128 to 64 to 1]
-    B[Rollout buffer]
-    PPO[GAE and clipped PPO]
-    C --> B --> PPO
-    PPO --> C
-  end
-  ENV -->|global state| C
-  ENV -->|reward and transitions| B
-  FS -->|raw action and log probability| B
-  DA -->|action ID and log probability| B
-  PPO --> FS
-  PPO --> DA
-```
+![Ctde Architecture](images/ctde_architecture.png)
+
+[SVG version](images/ctde_architecture.svg) | [Editable Mermaid source](mermaid/ctde_architecture.mmd)
+
 
 ## 2. Communication / timing (sequence notation)
-```mermaid
-sequenceDiagram
-  participant T as Trainer
-  participant F as FS actor
-  participant D as DA actor
-  participant E as Environment
-  participant C as Critic
-  participant B as Buffer
-  T->>E: reset
-  loop Episode steps
-    T->>F: local observation
-    T->>D: local observation
-    F-->>T: raw mask, log probability
-    D-->>T: action ID, log probability
-    T->>C: global state
-    C-->>T: value
-    T->>E: joint action
-    Note over E: FS projection, DA synthesis, fit, SHAP, reward
-    E-->>T: next observations, reward, done
-    T->>C: next global state
-    T->>B: store transition and values
-  end
-  T->>B: compute GAE after rollout batch
-  loop PPO epochs
-    T->>F: clipped policy update
-    T->>D: clipped policy update
-    T->>C: value regression
-  end
-```
+![Ctde Communication](images/ctde_communication.png)
+
+[SVG version](images/ctde_communication.svg) | [Editable Mermaid source](mermaid/ctde_communication.mmd)
+
 
 ## 3. Rollout and information sharing
-```mermaid
-flowchart LR
-  O1[FS local obs B x 3F+4] --> A1[FS actor]
-  O2[DA local obs B x 3K+4] --> A2[DA actor]
-  O1 --> S[Concatenate global state]
-  O2 --> S
-  S --> V[Critic B x 1]
-  A1 --> R[Rollout records]
-  A2 --> R
-  V --> R
-  R --> G[Shared reward and GAE]
-  G --> P[Training updates only]
-```
+![Ctde Rollout](images/ctde_rollout.png)
+
+[SVG version](images/ctde_rollout.svg) | [Editable Mermaid source](mermaid/ctde_rollout.mmd)
+
 
 ## 4. Empirical figures
 `results/demo/ablation.png` and `pareto.png` are generated from held-out demo scores, not invented points. For each benchmark rerun the same script. Pareto plot uses Macro-F1 and feature reduction; the ablation plot also includes G-Mean and PR-AUC. These are observed configurations, not an exhaustive Pareto frontier.
+
+Real-data exploratory re-evaluation figures: [Macro-F1 ablation](../results/summary/ablation_macro_f1.png), [G-Mean](../results/summary/ablation_gmean.png), [PR-AUC](../results/summary/ablation_pr_auc.png), [feature reduction](../results/summary/ablation_feature_reduction.png), and Pareto plots for [Fraud](../results/summary/pareto_fraud.png), [Healthcare](../results/summary/pareto_healthcare.png), and [Network](../results/summary/pareto_network.png).
 
 Mermaid source is editable. These are logical architecture and sequence/flow diagrams, not certified UML 2.5 deployment or communication diagrams.
 
