@@ -1,0 +1,376 @@
+{
+  "dataset": "healthcare (lightgbm)",
+  "algorithm": "madqn",
+  "explained_step": {
+    "episode": 2,
+    "step": 1,
+    "macro_f1": 0.5254055433320701,
+    "feature_reduction": 0.8913043478260869,
+    "reward": 0.020794844032815077,
+    "da_action_id": 44,
+    "da_action_label": "ADASYN | Cluster 3 | ratio=1.00"
+  },
+  "n_rollout_steps_analyzed": 18,
+  "method_2_lime": {
+    "da_agent": {
+      "agent": "da_agent",
+      "decision_label": "ADASYN | Cluster 3 | ratio=1.00",
+      "predicted_prob": 0.0247,
+      "top_contributions": [
+        {
+          "feature": "cluster_3_miss_rate",
+          "state_value": 0.9357,
+          "lime_weight": 5.1e-05,
+          "direction": "supports_decision"
+        },
+        {
+          "feature": "cluster_2_miss_rate",
+          "state_value": 1.0,
+          "lime_weight": 4.7e-05,
+          "direction": "supports_decision"
+        },
+        {
+          "feature": "minority_ratio",
+          "state_value": 0.1116,
+          "lime_weight": 3.5e-05,
+          "direction": "supports_decision"
+        },
+        {
+          "feature": "cluster_2_uncertainty_shap",
+          "state_value": 0.5119,
+          "lime_weight": 3.5e-05,
+          "direction": "supports_decision"
+        },
+        {
+          "feature": "synth_fraction",
+          "state_value": 0.0,
+          "lime_weight": 3e-05,
+          "direction": "supports_decision"
+        },
+        {
+          "feature": "step_progress",
+          "state_value": 0.0,
+          "lime_weight": 2.2e-05,
+          "direction": "supports_decision"
+        },
+        {
+          "feature": "cluster_3_uncertainty_shap",
+          "state_value": 0.7013,
+          "lime_weight": 1.2e-05,
+          "direction": "supports_decision"
+        },
+        {
+          "feature": "val_macro_f1",
+          "state_value": 0.4752,
+          "lime_weight": 9e-06,
+          "direction": "supports_decision"
+        }
+      ],
+      "summary_text": "Agent 2 chose [ADASYN | Cluster 3 | ratio=1.00] (p=0.025) primarily driven by: cluster_3_miss_rate=0.9357 (+5.10e-05), cluster_2_miss_rate=1.0 (+4.70e-05), minority_ratio=0.1116 (+3.50e-05)."
+    },
+    "fs_agent_kept": {
+      "agent": "fs_agent",
+      "decision_label": "KEEP feature 'number_inpatient'",
+      "predicted_prob": 1.0,
+      "top_contributions": [
+        {
+          "feature": "global_shap_importance",
+          "state_value": 0.3473,
+          "lime_weight": 0.069049,
+          "direction": "pushes_keep"
+        },
+        {
+          "feature": "val_macro_f1",
+          "state_value": 0.4752,
+          "lime_weight": -0.007276,
+          "direction": "pushes_prune"
+        },
+        {
+          "feature": "selected_fraction",
+          "state_value": 1.0,
+          "lime_weight": -0.006628,
+          "direction": "pushes_prune"
+        },
+        {
+          "feature": "mean_redundancy",
+          "state_value": 0.0231,
+          "lime_weight": 0.005692,
+          "direction": "pushes_keep"
+        },
+        {
+          "feature": "val_gmean",
+          "state_value": 0.0696,
+          "lime_weight": -0.005273,
+          "direction": "pushes_prune"
+        },
+        {
+          "feature": "step_progress",
+          "state_value": 0.0,
+          "lime_weight": 0.004388,
+          "direction": "pushes_keep"
+        },
+        {
+          "feature": "currently_selected",
+          "state_value": 1.0,
+          "lime_weight": -0.002339,
+          "direction": "pushes_prune"
+        }
+      ],
+      "summary_text": "Agent 1 decided [KEEP feature 'number_inpatient'] (P(keep)=1.000) driven by: global_shap_importance=0.3473 (+0.069), val_macro_f1=0.4752 (-0.007), selected_fraction=1.0 (-0.007)."
+    },
+    "fs_agent_pruned": {
+      "agent": "fs_agent",
+      "decision_label": "PRUNE feature 'race_Other'",
+      "predicted_prob": 0.6708,
+      "top_contributions": [
+        {
+          "feature": "global_shap_importance",
+          "state_value": 0.0,
+          "lime_weight": 0.102067,
+          "direction": "pushes_keep"
+        },
+        {
+          "feature": "val_gmean",
+          "state_value": 0.0696,
+          "lime_weight": 0.034056,
+          "direction": "pushes_keep"
+        },
+        {
+          "feature": "selected_fraction",
+          "state_value": 1.0,
+          "lime_weight": -0.028954,
+          "direction": "pushes_prune"
+        },
+        {
+          "feature": "val_macro_f1",
+          "state_value": 0.4752,
+          "lime_weight": 0.02491,
+          "direction": "pushes_keep"
+        },
+        {
+          "feature": "currently_selected",
+          "state_value": 1.0,
+          "lime_weight": -0.022368,
+          "direction": "pushes_prune"
+        },
+        {
+          "feature": "mean_redundancy",
+          "state_value": 0.0108,
+          "lime_weight": 0.021336,
+          "direction": "pushes_keep"
+        },
+        {
+          "feature": "step_progress",
+          "state_value": 0.0,
+          "lime_weight": 0.00499,
+          "direction": "pushes_keep"
+        }
+      ],
+      "summary_text": "Agent 1 decided [PRUNE feature 'race_Other'] (P(keep)=0.329) driven by: global_shap_importance=0.0 (+0.102), val_gmean=0.0696 (+0.034), selected_fraction=1.0 (-0.029)."
+    }
+  },
+  "method_3_integrated_gradients_saliency": {
+    "da_agent": {
+      "agent": "da_agent",
+      "decision_label": "ADASYN | Cluster 3 | ratio=1.00",
+      "feature_names": [
+        "cluster_0_miss_rate",
+        "cluster_0_density",
+        "cluster_0_uncertainty_shap",
+        "cluster_1_miss_rate",
+        "cluster_1_density",
+        "cluster_1_uncertainty_shap",
+        "cluster_2_miss_rate",
+        "cluster_2_density",
+        "cluster_2_uncertainty_shap",
+        "cluster_3_miss_rate",
+        "cluster_3_density",
+        "cluster_3_uncertainty_shap",
+        "minority_ratio",
+        "synth_fraction",
+        "step_progress",
+        "val_macro_f1"
+      ],
+      "attributions": [
+        0.009723,
+        -0.00098,
+        0.002469,
+        0.013605,
+        0.000878,
+        0.001243,
+        0.020336,
+        -0.000349,
+        0.00814,
+        0.012199,
+        0.000112,
+        -0.001271,
+        0.001317,
+        -0.0,
+        0.0,
+        0.003317
+      ],
+      "top_drivers": [
+        {
+          "feature": "cluster_2_miss_rate",
+          "state_value": 1.0,
+          "attribution": 0.020336
+        },
+        {
+          "feature": "cluster_1_miss_rate",
+          "state_value": 1.0,
+          "attribution": 0.013605
+        },
+        {
+          "feature": "cluster_3_miss_rate",
+          "state_value": 0.9357,
+          "attribution": 0.012199
+        },
+        {
+          "feature": "cluster_0_miss_rate",
+          "state_value": 1.0,
+          "attribution": 0.009723
+        },
+        {
+          "feature": "cluster_2_uncertainty_shap",
+          "state_value": 0.5119,
+          "attribution": 0.00814
+        },
+        {
+          "feature": "val_macro_f1",
+          "state_value": 0.4752,
+          "attribution": 0.003317
+        }
+      ]
+    },
+    "fs_agent": {
+      "agent": "fs_agent",
+      "decision_label": "Selected 9/92 features (90.2% pruned)",
+      "feature_names": [
+        "prev_mask_block",
+        "global_shap_block",
+        "redundancy_block",
+        "step_progress",
+        "val_macro_f1",
+        "val_gmean",
+        "selected_fraction"
+      ],
+      "attributions": [
+        0.172704,
+        0.170899,
+        0.001421,
+        0.0,
+        0.019544,
+        0.000799,
+        0.002796
+      ],
+      "top_drivers": [
+        {
+          "feature": "number_inpatient",
+          "decision": "KEEP",
+          "shap_value": 0.3473,
+          "redundancy": 0.0231,
+          "total_saliency": 0.05375
+        },
+        {
+          "feature": "discharge_disposition_id",
+          "decision": "KEEP",
+          "shap_value": 0.208,
+          "redundancy": 0.0232,
+          "total_saliency": 0.035748
+        },
+        {
+          "feature": "number_diagnoses",
+          "decision": "KEEP",
+          "shap_value": 0.0628,
+          "redundancy": 0.0363,
+          "total_saliency": 0.017353
+        },
+        {
+          "feature": "time_in_hospital",
+          "decision": "KEEP",
+          "shap_value": 0.0476,
+          "redundancy": 0.0364,
+          "total_saliency": 0.014789
+        },
+        {
+          "feature": "payer_code_MC",
+          "decision": "KEEP",
+          "shap_value": 0.0376,
+          "redundancy": 0.0579,
+          "total_saliency": 0.0129
+        },
+        {
+          "feature": "number_emergency",
+          "decision": "KEEP",
+          "shap_value": 0.0346,
+          "redundancy": 0.0203,
+          "total_saliency": 0.012124
+        }
+      ]
+    }
+  },
+  "method_4_counterfactuals": {
+    "da_agent": {
+      "agent": "da_agent",
+      "original_decision": "ADASYN | Cluster 3 | ratio=1.00 (p=0.025)",
+      "counterfactual_decision": "SMOTE | Cluster 1 | ratio=1.00 (p=0.024)",
+      "found": true,
+      "changes": [
+        {
+          "feature": "cluster_2_miss_rate",
+          "from": 1.0,
+          "to": 0.25,
+          "delta": -0.75
+        }
+      ],
+      "summary_text": "Counterfactual: Changing cluster_2_miss_rate: 1.0 -> 0.25 (-0.7500) flips Agent 2 from [ADASYN | Cluster 3 | ratio=1.00 (p=0.025)] to [SMOTE | Cluster 1 | ratio=1.00 (p=0.024)]."
+    },
+    "fs_agent_kept": {
+      "agent": "fs_agent",
+      "original_decision": "KEEP 'number_inpatient' (p=1.000)",
+      "counterfactual_decision": "PRUNE 'number_inpatient' (p=0.358)",
+      "found": true,
+      "changes": [
+        {
+          "feature": "global_shap_importance",
+          "from": 0.3473,
+          "to": 0.0,
+          "delta": -0.3473
+        }
+      ],
+      "summary_text": "Counterfactual: Changing global_shap_importance: 0.3473 -> 0.0 (-0.3473) flips Agent 1 from [KEEP 'number_inpatient' (p=1.000)] to [PRUNE 'number_inpatient' (p=0.358)]."
+    },
+    "fs_agent_pruned": {
+      "agent": "fs_agent",
+      "original_decision": "PRUNE 'race_Other' (p=0.329)",
+      "counterfactual_decision": "KEEP 'race_Other' (p=0.536)",
+      "found": true,
+      "changes": [
+        {
+          "feature": "global_shap_importance",
+          "from": 0.0,
+          "to": 0.025,
+          "delta": 0.025
+        }
+      ],
+      "summary_text": "Counterfactual: Changing global_shap_importance: 0.0 -> 0.025 (+0.0250) flips Agent 1 from [PRUNE 'race_Other' (p=0.329)] to [KEEP 'race_Other' (p=0.536)]."
+    }
+  },
+  "method_4_surrogate_rules": {
+    "fs_agent": {
+      "agent": "fs_agent",
+      "fidelity": 0.9921,
+      "n_samples": 1656,
+      "tree_depth": 3,
+      "rules_text": "|--- global_shap_importance <= 0.0208\n|   |--- step_progress <= 0.7500\n|   |   |--- val_gmean <= 0.2694\n|   |   |   |--- class: 0\n|   |   |--- val_gmean >  0.2694\n|   |   |   |--- class: 0\n|   |--- step_progress >  0.7500\n|   |   |--- val_macro_f1 <= 0.5263\n|   |   |   |--- class: 0\n|   |   |--- val_macro_f1 >  0.5263\n|   |   |   |--- class: 0\n|--- global_shap_importance >  0.0208\n|   |--- global_shap_importance <= 0.0224\n|   |   |--- val_macro_f1 <= 0.5003\n|   |   |   |--- class: 1\n|   |   |--- val_macro_f1 >  0.5003\n|   |   |   |--- class: 0\n|   |--- global_shap_importance >  0.0224\n|   |   |--- class: 1\n"
+    },
+    "da_agent": {
+      "agent": "da_agent",
+      "fidelity": 1.0,
+      "n_samples": 18,
+      "tree_depth": 1,
+      "rules_text": "Action Legend:\n  class 30 => ADASYN | Cluster 2 | ratio=0.25\n  class 44 => ADASYN | Cluster 3 | ratio=1.00\n\nDecision Rules:\n|--- cluster_2_uncertainty_shap <= 0.3985\n|   |--- class: 30\n|--- cluster_2_uncertainty_shap >  0.3985\n|   |--- class: 44\n"
+    }
+  },
+  "panel_plot": "C:\\Users\\Saeed\\Desktop\\RL\\results\\final_benchmark\\xai\\healthcare__madqn\\agent_decisions_xai_panel.png"
+}

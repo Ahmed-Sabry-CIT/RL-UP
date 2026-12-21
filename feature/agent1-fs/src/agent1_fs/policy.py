@@ -279,6 +279,8 @@ if TORCH_AVAILABLE:
                 loss = loss + value_coef * v_loss
                 stats["value_loss"] = float(v_loss.item())
             return loss, stats
+else:  # pragma: no cover - PyTorch unavailable
+    FeatureSelectionActor = None  # type: ignore[assignment,misc]
 
 
 class HeuristicFeaturePolicy:

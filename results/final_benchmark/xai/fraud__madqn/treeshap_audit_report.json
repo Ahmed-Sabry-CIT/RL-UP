@@ -1,0 +1,141 @@
+{
+  "pre_optimization": {
+    "label": "Pre-MARL Static (fraud)",
+    "n_features_active": 30,
+    "n_features_total": 30,
+    "metrics": {
+      "macro_f1": 0.6453140807576413,
+      "gmean": 0.5798035245867503,
+      "pr_auc": 0.0933161746122913
+    },
+    "top_features": [
+      {
+        "feature": "V2",
+        "original_index": 2,
+        "mean_abs_shap": 7131.173049,
+        "share": 0.52787
+      },
+      {
+        "feature": "V8",
+        "original_index": 8,
+        "mean_abs_shap": 3128.875276,
+        "share": 0.231608
+      },
+      {
+        "feature": "V13",
+        "original_index": 13,
+        "mean_abs_shap": 698.340546,
+        "share": 0.051693
+      },
+      {
+        "feature": "V6",
+        "original_index": 6,
+        "mean_abs_shap": 656.412262,
+        "share": 0.048589
+      },
+      {
+        "feature": "V18",
+        "original_index": 18,
+        "mean_abs_shap": 552.687249,
+        "share": 0.040911
+      },
+      {
+        "feature": "V16",
+        "original_index": 16,
+        "mean_abs_shap": 200.416264,
+        "share": 0.014835
+      },
+      {
+        "feature": "V12",
+        "original_index": 12,
+        "mean_abs_shap": 151.29277,
+        "share": 0.011199
+      },
+      {
+        "feature": "V11",
+        "original_index": 11,
+        "mean_abs_shap": 127.947931,
+        "share": 0.009471
+      },
+      {
+        "feature": "V7",
+        "original_index": 7,
+        "mean_abs_shap": 125.010236,
+        "share": 0.009254
+      },
+      {
+        "feature": "V25",
+        "original_index": 25,
+        "mean_abs_shap": 118.616375,
+        "share": 0.00878
+      },
+      {
+        "feature": "V4",
+        "original_index": 4,
+        "mean_abs_shap": 99.815049,
+        "share": 0.007389
+      },
+      {
+        "feature": "V19",
+        "original_index": 19,
+        "mean_abs_shap": 88.459356,
+        "share": 0.006548
+      },
+      {
+        "feature": "V10",
+        "original_index": 10,
+        "mean_abs_shap": 83.450118,
+        "share": 0.006177
+      },
+      {
+        "feature": "V3",
+        "original_index": 3,
+        "mean_abs_shap": 56.983575,
+        "share": 0.004218
+      },
+      {
+        "feature": "V14",
+        "original_index": 14,
+        "mean_abs_shap": 48.034588,
+        "share": 0.003556
+      }
+    ]
+  },
+  "post_optimization": {
+    "label": "Post-MADQN Joint (fraud)",
+    "n_features_active": 3,
+    "n_features_total": 30,
+    "feature_reduction_pct": 90.0,
+    "metrics": {
+      "macro_f1": 0.8349361786668258,
+      "gmean": 0.7823163008493861,
+      "pr_auc": 0.5537601231864568
+    },
+    "top_features": [
+      {
+        "feature": "V12",
+        "original_index": 12,
+        "mean_abs_shap": 1.800768,
+        "share": 0.799164
+      },
+      {
+        "feature": "V2",
+        "original_index": 2,
+        "mean_abs_shap": 0.379299,
+        "share": 0.168329
+      },
+      {
+        "feature": "V8",
+        "original_index": 8,
+        "mean_abs_shap": 0.073248,
+        "share": 0.032507
+      }
+    ]
+  },
+  "misclassified_local_shap": {
+    "n_total_val": 56962,
+    "n_misclassified": 55,
+    "n_minority_misclassified": 43,
+    "explained_samples": 55
+  }
+}

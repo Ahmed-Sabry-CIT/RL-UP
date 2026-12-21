@@ -26,3 +26,7 @@ logs/
 .~lock.*
 .tmp_docx/
 .freebuff/
+
+# Large regenerable training checkpoints & transient live-demo dumps
+results/final_benchmark/runs/*/checkpoint.pt
+results/live_demo/

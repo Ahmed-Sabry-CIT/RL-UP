@@ -1,0 +1,177 @@
+{
+  "pre_optimization": {
+    "label": "Pre-MARL Static (healthcare)",
+    "n_features_active": 92,
+    "n_features_total": 92,
+    "metrics": {
+      "macro_f1": 0.47616272558526734,
+      "gmean": 0.07562605028908352,
+      "pr_auc": 0.22041546803825338
+    },
+    "top_features": [
+      {
+        "feature": "number_inpatient",
+        "original_index": 9,
+        "mean_abs_shap": 0.302885,
+        "share": 0.326256
+      },
+      {
+        "feature": "discharge_disposition_id",
+        "original_index": 1,
+        "mean_abs_shap": 0.184175,
+        "share": 0.198386
+      },
+      {
+        "feature": "number_diagnoses",
+        "original_index": 10,
+        "mean_abs_shap": 0.056062,
+        "share": 0.060388
+      },
+      {
+        "feature": "time_in_hospital",
+        "original_index": 3,
+        "mean_abs_shap": 0.054883,
+        "share": 0.059118
+      },
+      {
+        "feature": "number_emergency",
+        "original_index": 8,
+        "mean_abs_shap": 0.036765,
+        "share": 0.039602
+      },
+      {
+        "feature": "payer_code_MC",
+        "original_index": 32,
+        "mean_abs_shap": 0.034699,
+        "share": 0.037377
+      },
+      {
+        "feature": "num_medications",
+        "original_index": 6,
+        "mean_abs_shap": 0.033637,
+        "share": 0.036233
+      },
+      {
+        "feature": "num_lab_procedures",
+        "original_index": 4,
+        "mean_abs_shap": 0.02645,
+        "share": 0.028491
+      },
+      {
+        "feature": "diabetesMed_No",
+        "original_index": 90,
+        "mean_abs_shap": 0.021171,
+        "share": 0.022804
+      },
+      {
+        "feature": "age_[70-80)",
+        "original_index": 24,
+        "mean_abs_shap": 0.020826,
+        "share": 0.022433
+      },
+      {
+        "feature": "insulin_No",
+        "original_index": 78,
+        "mean_abs_shap": 0.01709,
+        "share": 0.018409
+      },
+      {
+        "feature": "metformin_No",
+        "original_index": 38,
+        "mean_abs_shap": 0.014823,
+        "share": 0.015967
+      },
+      {
+        "feature": "number_outpatient",
+        "original_index": 7,
+        "mean_abs_shap": 0.010485,
+        "share": 0.011294
+      },
+      {
+        "feature": "age_[50-60)",
+        "original_index": 22,
+        "mean_abs_shap": 0.009597,
+        "share": 0.010338
+      },
+      {
+        "feature": "insulin_Down",
+        "original_index": 77,
+        "mean_abs_shap": 0.009375,
+        "share": 0.010099
+      }
+    ]
+  },
+  "post_optimization": {
+    "label": "Post-MADQN Joint (healthcare)",
+    "n_features_active": 9,
+    "n_features_total": 92,
+    "feature_reduction_pct": 90.22,
+    "metrics": {
+      "macro_f1": 0.531928040036508,
+      "gmean": 0.28149454349399067,
+      "pr_auc": 0.20482662514779204
+    },
+    "top_features": [
+      {
+        "feature": "number_inpatient",
+        "original_index": 9,
+        "mean_abs_shap": 1.568371,
+        "share": 0.688941
+      },
+      {
+        "feature": "number_emergency",
+        "original_index": 8,
+        "mean_abs_shap": 0.251447,
+        "share": 0.110453
+      },
+      {
+        "feature": "discharge_disposition_id",
+        "original_index": 1,
+        "mean_abs_shap": 0.159506,
+        "share": 0.070067
+      },
+      {
+        "feature": "time_in_hospital",
+        "original_index": 3,
+        "mean_abs_shap": 0.103482,
+        "share": 0.045457
+      },
+      {
+        "feature": "number_diagnoses",
+        "original_index": 10,
+        "mean_abs_shap": 0.05622,
+        "share": 0.024696
+      },
+      {
+        "feature": "payer_code_MC",
+        "original_index": 32,
+        "mean_abs_shap": 0.053172,
+        "share": 0.023357
+      },
+      {
+        "feature": "diabetesMed_No",
+        "original_index": 90,
+        "mean_abs_shap": 0.050608,
+        "share": 0.022231
+      },
+      {
+        "feature": "num_medications",
+        "original_index": 6,
+        "mean_abs_shap": 0.022992,
+        "share": 0.0101
+      },
+      {
+        "feature": "num_lab_procedures",
+        "original_index": 4,
+        "mean_abs_shap": 0.010696,
+        "share": 0.004698
+      }
+    ]
+  },
+  "misclassified_local_shap": {
+    "n_total_val": 20353,
+    "n_misclassified": 2489,
+    "n_minority_misclassified": 2100,
+    "explained_samples": 128
+  }
+}

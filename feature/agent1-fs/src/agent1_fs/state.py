@@ -215,13 +215,9 @@ def _gain_importance(clf: Any, X_sub: np.ndarray, y: np.ndarray, mask: np.ndarra
 
 
 def _load_sibling_xai_provider():
-    """Import ``TreeSHAPImportanceProvider`` from ``feature/xai-shap``.
-
-    ``feature/xai-shap/src/xai_shap.py`` is a single module with relative imports
-    (``from .alignment import ...``), so it cannot be imported as a top-level
-    module. We register its ``src`` directory as a synthetic package, exactly as
-    that component's own tests do, and load only the online half we need.
-    """
+    """Import ``TreeSHAPImportanceProvider`` from ``feature/xai-shap``."""
+    if str(_SIBLING_XAI_SRC) not in sys.path and _SIBLING_XAI_SRC.is_dir():
+        sys.path.insert(0, str(_SIBLING_XAI_SRC))
     try:
         from xai_shap.online import TreeSHAPImportanceProvider  # type: ignore
 
@@ -229,7 +225,8 @@ def _load_sibling_xai_provider():
     except ImportError:
         pass
 
-    if not _SIBLING_XAI_SRC.is_dir():
+    pkg_dir = _SIBLING_XAI_SRC / "xai_shap" if (_SIBLING_XAI_SRC / "xai_shap").is_dir() else _SIBLING_XAI_SRC
+    if not pkg_dir.is_dir():
         raise ImportError(
             "xai_shap is not installed and feature/xai-shap/src was not found"
         )
@@ -240,14 +237,14 @@ def _load_sibling_xai_provider():
     pkg = sys.modules.get("xai_shap")
     if pkg is None or not hasattr(pkg, "__path__"):
         pkg = types.ModuleType("xai_shap")
-        pkg.__path__ = [str(_SIBLING_XAI_SRC)]  # type: ignore[attr-defined]
+        pkg.__path__ = [str(pkg_dir)]  # type: ignore[attr-defined]
         sys.modules["xai_shap"] = pkg
 
     for name in ("alignment", "online"):
         fqname = f"xai_shap.{name}"
         if fqname in sys.modules:
             continue
-        spec = importlib.util.spec_from_file_location(fqname, _SIBLING_XAI_SRC / f"{name}.py")
+        spec = importlib.util.spec_from_file_location(fqname, pkg_dir / f"{name}.py")
         if spec is None or spec.loader is None:
             raise ImportError(f"cannot load {fqname}")
         module = importlib.util.module_from_spec(spec)
