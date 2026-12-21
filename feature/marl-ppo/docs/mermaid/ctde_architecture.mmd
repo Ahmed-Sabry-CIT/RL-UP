@@ -1,0 +1,29 @@
+flowchart TB
+  subgraph Runtime["Python process - decentralized actor execution"]
+    FS["FS actor: 3F+4 to F logits"]
+    DA["DA actor: 3K+4 to A logits"]
+    ENV["JointFSDAEnv"]
+    TREE["LightGBM or XGBoost"]
+    SHAP["Global and local TreeSHAP"]
+    FS -->|mask F| ENV
+    DA -->|method ratio cluster| ENV
+    ENV --> TREE
+    TREE --> SHAP
+    SHAP --> ENV
+    ENV -->|local FS observation| FS
+    ENV -->|local DA observation| DA
+  end
+  subgraph Training["Training only"]
+    C["Central critic: 3F+3K+8 to 128 to 64 to 1"]
+    B["Rollout buffer"]
+    PPO["GAE and clipped PPO"]
+    C --> B
+    B --> PPO
+    PPO --> C
+  end
+  ENV -->|global state| C
+  ENV -->|reward and transitions| B
+  FS -->|raw action and log probability| B
+  DA -->|action ID and log probability| B
+  PPO --> FS
+  PPO --> DA

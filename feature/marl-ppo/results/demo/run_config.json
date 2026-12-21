@@ -1,0 +1,9 @@
+{
+  "dataset": "demo",
+  "model": "lightgbm",
+  "seed": 42,
+  "updates": 2,
+  "episodes": 2,
+  "horizon": 4,
+  "output": "feature/marl-ppo/results/demo"
+}

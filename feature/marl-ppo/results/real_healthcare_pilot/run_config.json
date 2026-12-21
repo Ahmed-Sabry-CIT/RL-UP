@@ -1,0 +1,9 @@
+{
+  "dataset": "healthcare",
+  "model": "lightgbm",
+  "seed": 42,
+  "updates": 1,
+  "episodes": 1,
+  "horizon": 2,
+  "output": "feature/marl-ppo/results/real_healthcare_pilot"
+}
