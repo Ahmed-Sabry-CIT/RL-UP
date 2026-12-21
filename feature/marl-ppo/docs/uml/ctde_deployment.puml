@@ -1,0 +1,26 @@
+@startuml
+title CTDE logical deployment (single CPU process)
+node "Experiment workstation" as Host {
+  node "Python runtime" as Runtime {
+    artifact "train_marl.py / evaluate_checkpoints.py" as Run
+    component "FS actor" as FS
+    component "DA actor" as DA
+    component "IntegratedEnv" as Env
+    component "Tree classifier + TreeSHAP" as Tree
+    component "Trainer: critic + GAE + PPO" as Trainer
+    artifact "arrays.npz" as Data
+    artifact "Checkpoints and CSV logs" as Output
+  }
+}
+Run --> Trainer
+Trainer --> FS : training updates
+Trainer --> DA : training updates
+FS --> Env : mask [F]
+DA --> Env : method / ratio / cluster
+Env --> FS : local obs [3F+4]
+Env --> DA : local obs [3K+4]
+Env --> Trainer : global state [3F+3K+8], reward
+Env --> Tree
+Data --> Env
+Trainer --> Output
+@enduml

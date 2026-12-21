@@ -1,0 +1,27 @@
+sequenceDiagram
+  participant T as Trainer
+  participant F as FS actor
+  participant D as DA actor
+  participant E as Environment
+  participant C as Critic
+  participant B as Buffer
+  T->>E: reset
+  loop Episode steps
+    T->>F: local observation
+    T->>D: local observation
+    F-->>T: raw mask, log probability
+    D-->>T: action ID, log probability
+    T->>C: global state
+    C-->>T: value
+    T->>E: joint action
+    Note over E: FS projection, DA synthesis, fit, SHAP, reward
+    E-->>T: next observations, reward, done
+    T->>C: next global state
+    T->>B: store transition and values
+  end
+  T->>B: compute GAE after rollout batch
+  loop PPO epochs
+    T->>F: clipped policy update
+    T->>D: clipped policy update
+    T->>C: value regression
+  end

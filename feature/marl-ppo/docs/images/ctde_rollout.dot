@@ -1,0 +1,14 @@
+digraph rollout {
+graph [bgcolor="white", pad="0.25", nodesep="0.45", ranksep="0.65", fontname="DejaVu Sans", fontsize=15, labelloc=t, splines=polyline];
+node [shape=box, style="rounded,filled", fillcolor="#f2f6fb", color="#496581", fontcolor="#172d42", fontname="DejaVu Sans", fontsize=13, margin="0.20,0.13"];
+edge [color="#526a7e", fontcolor="#30475b", fontname="DejaVu Sans", fontsize=10, arrowsize=0.75];
+rankdir=TB;
+ O1 [label="FS local observation\nB x (3F + 4)"]; O2 [label="DA local observation\nB x (3K + 4)"];
+ {rank=same; O1; O2;}
+ A1 [label="FS actor"]; A2 [label="DA actor"];
+ S [label="Concatenate global state\nB x (3F + 3K + 8)",fillcolor="#e7f3ee"];
+ {rank=same; A1; S; A2;}
+ V [label="Central critic\nB x 1",fillcolor="#e7f3ee"];
+ R [label="Rollout records"]; G [label="Shared reward and GAE",fillcolor="#e7f3ee"]; P [label="Training updates only",fillcolor="#e7f3ee"];
+ O1 -> A1; O2 -> A2; O1 -> S; O2 -> S; S -> V; A1 -> R; A2 -> R; V -> R; R -> G; G -> P;
+}

@@ -1,0 +1,11 @@
+flowchart LR
+  O1["FS local obs B x 3F+4"] --> A1["FS actor"]
+  O2["DA local obs B x 3K+4"] --> A2["DA actor"]
+  O1 --> S["Concatenate global state"]
+  O2 --> S
+  S --> V["Critic B x 1"]
+  A1 --> R["Rollout records"]
+  A2 --> R
+  V --> R
+  R --> G["Shared reward and GAE"]
+  G --> P["Training updates only"]
