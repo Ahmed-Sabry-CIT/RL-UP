@@ -1,0 +1,213 @@
+{
+  "pre_optimization": {
+    "label": "Pre-MARL Static (network)",
+    "n_features_active": 59,
+    "n_features_total": 59,
+    "metrics": {
+      "macro_f1": 0.5207551445308853,
+      "gmean": 0.2883491210900827,
+      "pr_auc": 0.0029484367342377258
+    },
+    "top_features": [
+      {
+        "feature": "dst_host_diff_srv_rate",
+        "original_index": 31,
+        "mean_abs_shap": 1801.367613,
+        "share": 0.230907
+      },
+      {
+        "feature": "dst_host_srv_count",
+        "original_index": 29,
+        "mean_abs_shap": 1510.472624,
+        "share": 0.193619
+      },
+      {
+        "feature": "service_other",
+        "original_index": 48,
+        "mean_abs_shap": 1395.512431,
+        "share": 0.178883
+      },
+      {
+        "feature": "dst_host_serror_rate",
+        "original_index": 34,
+        "mean_abs_shap": 880.270345,
+        "share": 0.112837
+      },
+      {
+        "feature": "src_bytes",
+        "original_index": 1,
+        "mean_abs_shap": 532.962531,
+        "share": 0.068317
+      },
+      {
+        "feature": "dst_host_srv_serror_rate",
+        "original_index": 35,
+        "mean_abs_shap": 526.91218,
+        "share": 0.067542
+      },
+      {
+        "feature": "dst_bytes",
+        "original_index": 2,
+        "mean_abs_shap": 322.543012,
+        "share": 0.041345
+      },
+      {
+        "feature": "dst_host_same_src_port_rate",
+        "original_index": 32,
+        "mean_abs_shap": 175.296274,
+        "share": 0.02247
+      },
+      {
+        "feature": "dst_host_rerror_rate",
+        "original_index": 36,
+        "mean_abs_shap": 106.652549,
+        "share": 0.013671
+      },
+      {
+        "feature": "hot",
+        "original_index": 6,
+        "mean_abs_shap": 87.044526,
+        "share": 0.011158
+      },
+      {
+        "feature": "dst_host_count",
+        "original_index": 28,
+        "mean_abs_shap": 67.635081,
+        "share": 0.00867
+      },
+      {
+        "feature": "dst_host_srv_diff_host_rate",
+        "original_index": 33,
+        "mean_abs_shap": 58.155873,
+        "share": 0.007455
+      },
+      {
+        "feature": "count",
+        "original_index": 19,
+        "mean_abs_shap": 49.394016,
+        "share": 0.006332
+      },
+      {
+        "feature": "service_ftp_data",
+        "original_index": 46,
+        "mean_abs_shap": 47.08678,
+        "share": 0.006036
+      },
+      {
+        "feature": "num_compromised",
+        "original_index": 9,
+        "mean_abs_shap": 37.895771,
+        "share": 0.004858
+      }
+    ]
+  },
+  "post_optimization": {
+    "label": "Post-MAPPO Joint (network)",
+    "n_features_active": 38,
+    "n_features_total": 59,
+    "feature_reduction_pct": 35.59,
+    "metrics": {
+      "macro_f1": 0.8259521901728964,
+      "gmean": 0.7904761820191818,
+      "pr_auc": 0.5643393020963391
+    },
+    "top_features": [
+      {
+        "feature": "service_ftp",
+        "original_index": 45,
+        "mean_abs_shap": 1.05822,
+        "share": 0.338969
+      },
+      {
+        "feature": "dst_host_srv_count",
+        "original_index": 29,
+        "mean_abs_shap": 0.892943,
+        "share": 0.286028
+      },
+      {
+        "feature": "hot",
+        "original_index": 6,
+        "mean_abs_shap": 0.463323,
+        "share": 0.148412
+      },
+      {
+        "feature": "src_bytes",
+        "original_index": 1,
+        "mean_abs_shap": 0.181663,
+        "share": 0.05819
+      },
+      {
+        "feature": "dst_bytes",
+        "original_index": 2,
+        "mean_abs_shap": 0.170183,
+        "share": 0.054513
+      },
+      {
+        "feature": "dst_host_same_srv_rate",
+        "original_index": 30,
+        "mean_abs_shap": 0.080006,
+        "share": 0.025627
+      },
+      {
+        "feature": "duration",
+        "original_index": 0,
+        "mean_abs_shap": 0.078526,
+        "share": 0.025153
+      },
+      {
+        "feature": "service_ftp_data",
+        "original_index": 46,
+        "mean_abs_shap": 0.059425,
+        "share": 0.019035
+      },
+      {
+        "feature": "is_guest_login",
+        "original_index": 18,
+        "mean_abs_shap": 0.031796,
+        "share": 0.010185
+      },
+      {
+        "feature": "dst_host_same_src_port_rate",
+        "original_index": 32,
+        "mean_abs_shap": 0.021518,
+        "share": 0.006893
+      },
+      {
+        "feature": "dst_host_diff_srv_rate",
+        "original_index": 31,
+        "mean_abs_shap": 0.018139,
+        "share": 0.00581
+      },
+      {
+        "feature": "service_telnet",
+        "original_index": 51,
+        "mean_abs_shap": 0.014456,
+        "share": 0.00463
+      },
+      {
+        "feature": "count",
+        "original_index": 19,
+        "mean_abs_shap": 0.014284,
+        "share": 0.004576
+      },
+      {
+        "feature": "service_other",
+        "original_index": 48,
+        "mean_abs_shap": 0.013578,
+        "share": 0.004349
+      },
+      {
+        "feature": "num_file_creations",
+        "original_index": 13,
+        "mean_abs_shap": 0.009491,
+        "share": 0.00304
+      }
+    ]
+  },
+  "misclassified_local_shap": {
+    "n_total_val": 29704,
+    "n_misclassified": 9,
+    "n_minority_misclassified": 6,
+    "explained_samples": 9
+  }
+}

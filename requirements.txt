@@ -1,4 +1,4 @@
-# Baseline pipeline dependencies (component: feature/baselines)
+# Unified project dependencies (Baselines + Environment + Agents + MARL + XAI + Reports)
 # Python 3.10+ ; install with: pip install -r requirements.txt
 numpy>=1.26,<2
 pandas>=2.2,<3
@@ -11,7 +11,11 @@ PyYAML>=6.0
 matplotlib>=3.8
 pytest>=8.0
 tabulate>=0.9
-# Environment & MDP component (feature/env-mdp): the real Gymnasium/PettingZoo
-# interfaces. src/joint_fsda_env/compat.py falls back to shims if these are absent.
+# Environment & MDP component (feature/env-mdp)
 gymnasium>=1.0,<2
 pettingzoo>=1.24,<2
+# Multi-Agent RL (PyTorch) & Explainable AI (TreeSHAP + LIME) + PDF Reports
+torch>=2.2,<2.7
+shap>=0.46,<1
+lime>=0.2.0.1
+reportlab>=4.0

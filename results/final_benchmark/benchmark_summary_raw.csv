@@ -1,0 +1,55 @@
+dataset,model,algorithm,mode,seed,target_label,n_features_total,n_features_selected,feature_reduction,n_synth,actual_method,val_macro_f1,test_macro_f1,test_gmean,test_pr_auc,tuned_threshold,test_macro_f1_tuned,test_gmean_tuned,train_seconds,inference_ms,static_inference_ms,inference_speedup,eval_avg_return,eval_avg_ep_len,eval_success_rate,best_action_summary
+fraud,lightgbm,maa2c,joint,42,1,30,16,0.4667,16764,noise,0.9054,0.9133,0.8689,0.8386,0.54,0.9123,0.863,146.62,50.228,47.392,0.944,0.7541,5.6,0.8,NOISE | Cluster 2 | ratio=0.10
+fraud,lightgbm,maa2c,joint,43,1,30,21,0.3,30000,smote,0.91,0.934,0.8978,0.8685,0.46,0.9323,0.9035,150.05,46.239,40.156,0.868,0.0275,5.8,1.0,SMOTE | Cluster 2 | ratio=1.00
+fraud,lightgbm,maa2c,joint,44,1,30,18,0.4,30000,smote,0.9009,0.9232,0.9034,0.8604,0.59,0.9357,0.8921,130.95,44.243,43.595,0.985,-0.2089,6.0,0.8,SMOTE | Cluster 3 | ratio=1.00
+fraud,lightgbm,madqn,joint,42,1,30,3,0.9,30000,smote,0.8351,0.8349,0.7823,0.5538,0.49,0.8331,0.7823,89.78,35.551,40.043,1.126,1.0637,4.8,0.0,SMOTE | Cluster 1 | ratio=1.00
+fraud,lightgbm,madqn,joint,43,1,30,4,0.8667,30000,smote,0.6982,0.6686,0.4948,0.4118,0.24,0.7531,0.735,86.86,42.638,38.708,0.908,0.2152,4.4,0.0,SMOTE | Cluster 3 | ratio=0.50
+fraud,lightgbm,madqn,joint,44,1,30,4,0.8667,30000,noise,0.7882,0.8133,0.7353,0.5565,0.56,0.8149,0.7283,92.5,43.704,54.069,1.237,1.3174,6.0,0.0,NOISE | Cluster 2 | ratio=0.25
+fraud,lightgbm,mappo,da_only,42,1,30,30,0.0,16764,adasyn,0.9189,0.9238,0.8921,0.8648,0.55,0.9206,0.8863,140.23,19.0,25.431,1.338,-0.6942,5.8,1.0,ADASYN | Cluster 2 | ratio=0.10
+fraud,lightgbm,mappo,fs_only,42,1,30,16,0.4667,0,none,0.765,0.7872,0.814,0.4428,0.93,0.7886,0.8014,91.92,42.788,45.02,1.052,0.7174,5.6,0.8,NO-OP (none)
+fraud,lightgbm,mappo,joint,42,1,30,19,0.3667,30000,smote,0.9066,0.9347,0.9035,0.8631,0.41,0.9377,0.9091,160.27,47.486,48.984,1.032,0.7635,5.6,0.8,SMOTE | Cluster 3 | ratio=0.50
+fraud,lightgbm,mappo,joint,43,1,30,16,0.4667,16764,smote,0.911,0.9161,0.8863,0.8595,0.42,0.9232,0.9034,146.05,44.33,40.73,0.919,0.5527,5.6,1.0,SMOTE | Cluster 2 | ratio=0.10
+fraud,lightgbm,mappo,joint,44,1,30,18,0.4,16764,noise,0.9021,0.91,0.863,0.788,0.5,0.91,0.863,135.25,51.975,52.523,1.011,-0.1127,6.0,0.8,NOISE | Cluster 2 | ratio=0.10
+fraud,lightgbm,static,static,42,1,30,30,0.0,0,none,0.6283,0.6453,0.5798,0.0933,0.4,0.6428,0.5798,0.0,52.76,52.76,1.0,0.0,0.0,0.0,Static All-Features (no augmentation)
+fraud,lightgbm,static,static,43,1,30,30,0.0,0,none,0.6283,0.6453,0.5798,0.0933,0.4,0.6428,0.5798,0.0,46.537,46.537,1.0,0.0,0.0,0.0,Static All-Features (no augmentation)
+fraud,lightgbm,static,static,44,1,30,30,0.0,0,none,0.6283,0.6453,0.5798,0.0933,0.4,0.6428,0.5798,0.0,53.594,53.594,1.0,0.0,0.0,0.0,Static All-Features (no augmentation)
+fraud,xgboost,maa2c,joint,42,1,30,17,0.4333,16764,noise,0.9203,0.918,0.8689,0.8581,0.28,0.9246,0.8978,64.53,22.743,19.977,0.878,0.1053,4.0,0.0,NOISE | Cluster 2 | ratio=0.10
+fraud,xgboost,madqn,joint,42,1,30,3,0.9,30000,smote,0.8769,0.8755,0.851,0.7533,0.34,0.8907,0.8862,52.63,12.205,20.283,1.662,1.4393,4.0,0.0,SMOTE | Cluster 3 | ratio=0.25
+fraud,xgboost,mappo,joint,42,1,30,20,0.3333,30000,smote,0.9175,0.9221,0.8806,0.8708,0.23,0.9196,0.909,64.83,16.722,20.447,1.223,0.1003,4.0,0.0,SMOTE | Cluster 3 | ratio=0.50
+fraud,xgboost,static,static,42,1,30,30,0.0,0,none,0.9212,0.9238,0.8921,0.8658,0.53,0.9261,0.8921,0.0,19.644,19.644,1.0,0.0,0.0,0.0,Static All-Features (no augmentation)
+healthcare,lightgbm,maa2c,joint,42,2,92,44,0.5217,30000,adasyn,0.5256,0.5311,0.2778,0.2074,0.167,0.575,0.4628,103.55,28.667,36.618,1.277,-1.4279,5.6,0.8,ADASYN | Cluster 3 | ratio=1.00
+healthcare,lightgbm,maa2c,joint,43,2,92,52,0.4348,20309,smote,0.5235,0.5355,0.2871,0.2144,0.1581,0.5792,0.5001,110.03,30.487,31.593,1.036,-2.0512,5.8,1.0,SMOTE | Cluster 3 | ratio=0.50
+healthcare,lightgbm,maa2c,joint,44,2,92,53,0.4239,20309,smote,0.5221,0.5339,0.2833,0.2103,0.16,0.5782,0.501,93.02,26.859,29.852,1.111,-2.7338,5.8,0.8,SMOTE | Cluster 3 | ratio=0.50
+healthcare,lightgbm,madqn,joint,42,2,92,9,0.9022,30000,adasyn,0.5275,0.5319,0.2815,0.2048,0.17,0.5766,0.4712,72.53,19.827,31.588,1.593,-0.0656,5.6,0.0,ADASYN | Cluster 3 | ratio=1.00
+healthcare,lightgbm,madqn,joint,43,2,92,6,0.9348,30000,smote,0.5249,0.5269,0.308,0.1801,0.16,0.5599,0.536,70.77,18.073,39.004,2.158,0.5208,5.8,0.0,SMOTE | Cluster 2 | ratio=1.00
+healthcare,lightgbm,madqn,joint,44,2,92,5,0.9457,30000,smote,0.5257,0.5276,0.3136,0.1796,0.1754,0.5635,0.502,68.5,20.146,34.405,1.708,0.5187,6.0,0.0,SMOTE | Cluster 2 | ratio=1.00
+healthcare,lightgbm,mappo,da_only,42,2,92,92,0.0,30000,adasyn,0.5215,0.5341,0.2826,0.206,0.1557,0.5767,0.4953,135.21,29.279,32.714,1.117,-3.0385,5.4,0.8,ADASYN | Cluster 3 | ratio=1.00
+healthcare,lightgbm,mappo,fs_only,42,2,92,44,0.5217,0,none,0.4775,0.4771,0.0812,0.2165,0.1709,0.5808,0.5039,55.75,26.856,32.04,1.193,-1.1832,5.8,0.8,NO-OP (none)
+healthcare,lightgbm,mappo,joint,42,2,92,44,0.5217,30000,adasyn,0.5256,0.5311,0.2778,0.2074,0.167,0.575,0.4628,133.34,20.68,31.439,1.52,-1.7769,5.6,0.8,ADASYN | Cluster 3 | ratio=1.00
+healthcare,lightgbm,mappo,joint,43,2,92,51,0.4457,20309,smote,0.5244,0.5361,0.2879,0.2126,0.1575,0.5776,0.4992,96.23,27.371,31.018,1.133,-1.9474,5.4,0.8,SMOTE | Cluster 3 | ratio=0.50
+healthcare,lightgbm,mappo,joint,44,2,92,54,0.413,20309,smote,0.5221,0.5339,0.2833,0.2103,0.16,0.5782,0.501,112.48,26.974,36.725,1.361,-2.1419,5.4,0.8,SMOTE | Cluster 3 | ratio=0.50
+healthcare,lightgbm,static,static,42,2,92,92,0.0,0,none,0.4752,0.4762,0.0756,0.2204,0.1721,0.5793,0.4998,0.0,32.9,32.9,1.0,0.0,0.0,0.0,Static All-Features (no augmentation)
+healthcare,lightgbm,static,static,43,2,92,92,0.0,0,none,0.4752,0.4762,0.0756,0.2204,0.1721,0.5793,0.4998,0.0,32.483,32.483,1.0,0.0,0.0,0.0,Static All-Features (no augmentation)
+healthcare,lightgbm,static,static,44,2,92,92,0.0,0,none,0.4752,0.4762,0.0756,0.2204,0.1721,0.5793,0.4998,0.0,26.468,26.468,1.0,0.0,0.0,0.0,Static All-Features (no augmentation)
+healthcare,xgboost,maa2c,joint,42,2,92,50,0.4565,30000,adasyn,0.5165,0.5226,0.2674,0.1949,0.18,0.5685,0.5016,92.52,17.383,26.182,1.506,-1.4429,5.6,0.6,ADASYN | Cluster 2 | ratio=1.00
+healthcare,xgboost,madqn,joint,42,2,92,13,0.8587,0,none,0.4825,0.482,0.1089,0.2143,0.18,0.5768,0.4907,59.2,8.574,26.246,3.061,-0.0337,4.0,0.0,ADASYN | Cluster 0 | ratio=0.10
+healthcare,xgboost,mappo,joint,42,2,92,51,0.4457,30000,adasyn,0.5148,0.5212,0.2619,0.196,0.1914,0.5653,0.4782,99.14,18.079,23.938,1.324,-1.683,5.6,0.6,ADASYN | Cluster 2 | ratio=1.00
+healthcare,xgboost,static,static,42,2,92,92,0.0,0,none,0.4835,0.4829,0.1129,0.216,0.1773,0.5789,0.4977,0.0,25.779,25.779,1.0,0.0,0.0,0.0,Static All-Features (no augmentation)
+network,lightgbm,maa2c,joint,42,4,59,34,0.4237,22189,smote,0.9047,0.8332,0.8164,0.7201,0.48,0.8332,0.8164,102.71,32.203,39.607,1.23,0.1497,5.8,0.8,SMOTE | Cluster 2 | ratio=0.25
+network,lightgbm,maa2c,joint,43,4,59,36,0.3898,22189,smote,0.8749,0.854,0.8415,0.7104,0.16,0.8447,0.9127,111.5,26.539,39.316,1.481,-0.0152,6.0,1.0,SMOTE | Cluster 2 | ratio=0.25
+network,lightgbm,maa2c,joint,44,4,59,41,0.3051,22189,adasyn,0.8999,0.8332,0.8164,0.5619,0.54,0.811,0.7637,99.48,31.325,34.768,1.11,-0.2448,5.8,0.8,ADASYN | Cluster 1 | ratio=0.25
+network,lightgbm,madqn,joint,42,4,59,7,0.8814,8833,smote,0.5977,0.6398,0.8648,0.5122,0.88,0.7398,0.7069,76.16,28.168,35.543,1.262,1.4847,6.0,0.0,SMOTE | Cluster 0 | ratio=0.10
+network,lightgbm,madqn,joint,43,4,59,4,0.9322,8833,adasyn,0.6695,0.7043,0.6123,0.2906,0.34,0.722,0.6454,75.81,10.37,30.148,2.907,1.421,5.6,0.0,ADASYN | Cluster 2 | ratio=0.10
+network,lightgbm,madqn,joint,44,4,59,7,0.8814,30000,adasyn,0.6033,0.6665,0.4999,0.231,0.27,0.6625,0.54,72.73,20.411,33.031,1.618,1.3409,5.8,0.0,ADASYN | Cluster 1 | ratio=1.00
+network,lightgbm,mappo,da_only,42,4,59,59,0.0,8833,adasyn,0.8863,0.8403,0.8164,0.6707,0.47,0.8403,0.8164,131.73,32.263,32.512,1.008,-0.6547,5.4,1.0,ADASYN | Cluster 1 | ratio=0.10
+network,lightgbm,mappo,fs_only,42,4,59,34,0.4237,0,none,0.6524,0.6543,0.7354,0.1854,0.9,0.6641,0.7355,65.83,39.445,37.625,0.954,0.2924,5.6,0.8,NO-OP (none)
+network,lightgbm,mappo,joint,42,4,59,38,0.3559,22189,adasyn,0.8999,0.826,0.7905,0.5643,0.48,0.8403,0.8164,129.02,28.496,35.198,1.235,0.1432,6.0,0.8,ADASYN | Cluster 1 | ratio=0.25
+network,lightgbm,mappo,joint,43,4,59,35,0.4068,22189,smote,0.8749,0.8332,0.8164,0.7299,0.17,0.8507,0.9127,99.34,21.131,33.557,1.588,-0.0838,6.0,0.8,SMOTE | Cluster 2 | ratio=0.25
+network,lightgbm,mappo,joint,44,4,59,40,0.322,22189,adasyn,0.8999,0.8332,0.8164,0.5619,0.54,0.811,0.7637,120.85,37.886,31.642,0.835,-0.1304,6.0,1.0,ADASYN | Cluster 1 | ratio=0.25
+network,lightgbm,static,static,42,4,59,59,0.0,0,none,0.5208,0.5208,0.2883,0.0029,0.05,0.5165,0.2882,0.0,33.577,33.577,1.0,0.0,0.0,0.0,Static All-Features (no augmentation)
+network,lightgbm,static,static,43,4,59,59,0.0,0,none,0.5208,0.5208,0.2883,0.0029,0.05,0.5165,0.2882,0.0,39.466,39.466,1.0,0.0,0.0,0.0,Static All-Features (no augmentation)
+network,lightgbm,static,static,44,4,59,59,0.0,0,none,0.5208,0.5208,0.2883,0.0029,0.05,0.5165,0.2882,0.0,38.594,38.594,1.0,0.0,0.0,0.0,Static All-Features (no augmentation)
+network,xgboost,maa2c,joint,42,4,59,32,0.4576,30000,adasyn,0.8912,0.854,0.8415,0.7875,0.41,0.8672,0.8659,79.94,19.979,26.659,1.334,0.195,5.4,0.6,ADASYN | Cluster 2 | ratio=0.50
+network,xgboost,madqn,joint,42,4,59,11,0.8136,8833,smote,0.7981,0.7365,0.8655,0.621,0.72,0.7584,0.7903,54.75,10.033,28.794,2.87,0.7848,4.0,0.0,SMOTE | Cluster 0 | ratio=0.10
+network,xgboost,mappo,joint,42,4,59,37,0.3729,22189,smote,0.913,0.8921,0.9128,0.7714,0.76,0.8487,0.7905,80.49,22.007,27.422,1.246,0.2037,5.0,0.6,SMOTE | Cluster 2 | ratio=0.25
+network,xgboost,static,static,42,4,59,59,0.0,0,none,0.872,0.854,0.8415,0.7812,0.25,0.8584,0.8896,0.0,30.251,30.251,1.0,0.0,0.0,0.0,Static All-Features (no augmentation)

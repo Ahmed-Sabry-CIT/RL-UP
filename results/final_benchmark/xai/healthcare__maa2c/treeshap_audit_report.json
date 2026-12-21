@@ -1,0 +1,213 @@
+{
+  "pre_optimization": {
+    "label": "Pre-MARL Static (healthcare)",
+    "n_features_active": 92,
+    "n_features_total": 92,
+    "metrics": {
+      "macro_f1": 0.47616272558526734,
+      "gmean": 0.07562605028908352,
+      "pr_auc": 0.22041546803825338
+    },
+    "top_features": [
+      {
+        "feature": "number_inpatient",
+        "original_index": 9,
+        "mean_abs_shap": 0.302885,
+        "share": 0.326256
+      },
+      {
+        "feature": "discharge_disposition_id",
+        "original_index": 1,
+        "mean_abs_shap": 0.184175,
+        "share": 0.198386
+      },
+      {
+        "feature": "number_diagnoses",
+        "original_index": 10,
+        "mean_abs_shap": 0.056062,
+        "share": 0.060388
+      },
+      {
+        "feature": "time_in_hospital",
+        "original_index": 3,
+        "mean_abs_shap": 0.054883,
+        "share": 0.059118
+      },
+      {
+        "feature": "number_emergency",
+        "original_index": 8,
+        "mean_abs_shap": 0.036765,
+        "share": 0.039602
+      },
+      {
+        "feature": "payer_code_MC",
+        "original_index": 32,
+        "mean_abs_shap": 0.034699,
+        "share": 0.037377
+      },
+      {
+        "feature": "num_medications",
+        "original_index": 6,
+        "mean_abs_shap": 0.033637,
+        "share": 0.036233
+      },
+      {
+        "feature": "num_lab_procedures",
+        "original_index": 4,
+        "mean_abs_shap": 0.02645,
+        "share": 0.028491
+      },
+      {
+        "feature": "diabetesMed_No",
+        "original_index": 90,
+        "mean_abs_shap": 0.021171,
+        "share": 0.022804
+      },
+      {
+        "feature": "age_[70-80)",
+        "original_index": 24,
+        "mean_abs_shap": 0.020826,
+        "share": 0.022433
+      },
+      {
+        "feature": "insulin_No",
+        "original_index": 78,
+        "mean_abs_shap": 0.01709,
+        "share": 0.018409
+      },
+      {
+        "feature": "metformin_No",
+        "original_index": 38,
+        "mean_abs_shap": 0.014823,
+        "share": 0.015967
+      },
+      {
+        "feature": "number_outpatient",
+        "original_index": 7,
+        "mean_abs_shap": 0.010485,
+        "share": 0.011294
+      },
+      {
+        "feature": "age_[50-60)",
+        "original_index": 22,
+        "mean_abs_shap": 0.009597,
+        "share": 0.010338
+      },
+      {
+        "feature": "insulin_Down",
+        "original_index": 77,
+        "mean_abs_shap": 0.009375,
+        "share": 0.010099
+      }
+    ]
+  },
+  "post_optimization": {
+    "label": "Post-MAA2C Joint (healthcare)",
+    "n_features_active": 44,
+    "n_features_total": 92,
+    "feature_reduction_pct": 52.17,
+    "metrics": {
+      "macro_f1": 0.5310944373472225,
+      "gmean": 0.2778318017346687,
+      "pr_auc": 0.2073837104613614
+    },
+    "top_features": [
+      {
+        "feature": "number_inpatient",
+        "original_index": 9,
+        "mean_abs_shap": 1.502645,
+        "share": 0.643499
+      },
+      {
+        "feature": "number_emergency",
+        "original_index": 8,
+        "mean_abs_shap": 0.23853,
+        "share": 0.102149
+      },
+      {
+        "feature": "discharge_disposition_id",
+        "original_index": 1,
+        "mean_abs_shap": 0.165119,
+        "share": 0.070711
+      },
+      {
+        "feature": "time_in_hospital",
+        "original_index": 3,
+        "mean_abs_shap": 0.076049,
+        "share": 0.032568
+      },
+      {
+        "feature": "payer_code_MC",
+        "original_index": 32,
+        "mean_abs_shap": 0.06078,
+        "share": 0.026029
+      },
+      {
+        "feature": "admission_type_id",
+        "original_index": 0,
+        "mean_abs_shap": 0.029508,
+        "share": 0.012637
+      },
+      {
+        "feature": "metformin_No",
+        "original_index": 38,
+        "mean_abs_shap": 0.029385,
+        "share": 0.012584
+      },
+      {
+        "feature": "gender_Female",
+        "original_index": 16,
+        "mean_abs_shap": 0.028816,
+        "share": 0.01234
+      },
+      {
+        "feature": "age_[70-80)",
+        "original_index": 24,
+        "mean_abs_shap": 0.028417,
+        "share": 0.012169
+      },
+      {
+        "feature": "race_AfricanAmerican",
+        "original_index": 11,
+        "mean_abs_shap": 0.027297,
+        "share": 0.01169
+      },
+      {
+        "feature": "num_medications",
+        "original_index": 6,
+        "mean_abs_shap": 0.023967,
+        "share": 0.010264
+      },
+      {
+        "feature": "diabetesMed_Yes",
+        "original_index": 91,
+        "mean_abs_shap": 0.023346,
+        "share": 0.009998
+      },
+      {
+        "feature": "age_[60-70)",
+        "original_index": 23,
+        "mean_abs_shap": 0.02078,
+        "share": 0.008899
+      },
+      {
+        "feature": "insulin_Down",
+        "original_index": 77,
+        "mean_abs_shap": 0.018861,
+        "share": 0.008077
+      },
+      {
+        "feature": "age_[80-90)",
+        "original_index": 25,
+        "mean_abs_shap": 0.018163,
+        "share": 0.007778
+      }
+    ]
+  },
+  "misclassified_local_shap": {
+    "n_total_val": 20353,
+    "n_misclassified": 2483,
+    "n_minority_misclassified": 2107,
+    "explained_samples": 128
+  }
+}

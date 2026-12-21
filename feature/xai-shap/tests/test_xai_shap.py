@@ -83,55 +83,43 @@ def _fit_tree(X, y, backend="rf"):
 
 
 def _load_ahmed_env_module():
+    repo_root = Path(__file__).resolve().parents[3]
     candidates = [
+        repo_root / "src" / "joint_fsda_env",
         Path(__file__).resolve().parents[2] / "Env-mdp" / "joint_fsda_env",
-        Path(
-            r"C:\Users\Dr.whatsit\.gemini\antigravity\brain\8c9d3294-b12c-4be4-8f26-008f2e202a93"
-            r"\scratch\extracted\env_mdp\Env-mdp\joint_fsda_env"
-        ),
     ]
     pkg_dir = next((p for p in candidates if (p / "env.py").is_file()), None)
     if pkg_dir is None:
         return None
-    pkg_name = "joint_fsda_env"
-    if pkg_name not in sys.modules:
-        pkg = types.ModuleType(pkg_name)
-        pkg.__path__ = [str(pkg_dir)]
-        sys.modules[pkg_name] = pkg
-    spec = importlib.util.spec_from_file_location(f"{pkg_name}.env", pkg_dir / "env.py")
-    mod = importlib.util.module_from_spec(spec)
-    sys.modules[f"{pkg_name}.env"] = mod
-    spec.loader.exec_module(mod)
+    if str(pkg_dir.parent) not in sys.path:
+        sys.path.insert(0, str(pkg_dir.parent))
+    import joint_fsda_env.env as mod
+
     return mod
 
 
 def _load_saeed_baselines_modules():
+    repo_root = Path(__file__).resolve().parents[3]
     candidates = [
+        repo_root,
         Path(__file__).resolve().parents[2] / "baselines",
-        Path(
-            r"C:\Users\Dr.whatsit\.gemini\antigravity\brain\8c9d3294-b12c-4be4-8f26-008f2e202a93"
-            r"\scratch\extracted\baselines"
-        ),
     ]
     base_root = next((p for p in candidates if (p / "src" / "baselines" / "pipeline.py").is_file()), None)
     if base_root is None:
         return None
-    pkg_dir = base_root / "src" / "baselines"
-    pkg_name = "baselines"
-    if pkg_name not in sys.modules:
-        pkg = types.ModuleType(pkg_name)
-        pkg.__path__ = [str(pkg_dir)]
-        sys.modules[pkg_name] = pkg
-    loaded = {}
-    for sub in ("datasets", "splits", "preprocessing", "models"):
-        fqn = f"{pkg_name}.{sub}"
-        if fqn not in sys.modules:
-            spec = importlib.util.spec_from_file_location(fqn, pkg_dir / f"{sub}.py")
-            mod = importlib.util.module_from_spec(spec)
-            sys.modules[fqn] = mod
-            spec.loader.exec_module(mod)
-        loaded[sub] = sys.modules[fqn]
-    return loaded
+    if str(base_root / "src") not in sys.path:
+        sys.path.insert(0, str(base_root / "src"))
+    import baselines.datasets as ds_mod
+    import baselines.models as models_mod
+    import baselines.preprocessing as prep_mod
+    import baselines.splits as splits_mod
+
+    return {
+        "datasets": ds_mod,
+        "splits": splits_mod,
+        "preprocessing": prep_mod,
+        "models": models_mod,
+    }
 
 
 # ---------------------------------------------------------- alignment tests

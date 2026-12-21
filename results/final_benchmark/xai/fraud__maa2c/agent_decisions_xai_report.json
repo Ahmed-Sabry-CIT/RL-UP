@@ -1,0 +1,376 @@
+{
+  "dataset": "fraud (lightgbm)",
+  "algorithm": "maa2c",
+  "explained_step": {
+    "episode": 2,
+    "step": 1,
+    "macro_f1": 0.8741249337821719,
+    "feature_reduction": 0.43333333333333335,
+    "reward": 0.3828382348339622,
+    "da_action_id": 39,
+    "da_action_label": "SMOTE | Cluster 3 | ratio=0.50"
+  },
+  "n_rollout_steps_analyzed": 17,
+  "method_2_lime": {
+    "da_agent": {
+      "agent": "da_agent",
+      "decision_label": "ADASYN | Cluster 3 | ratio=0.10",
+      "predicted_prob": 0.0227,
+      "top_contributions": [
+        {
+          "feature": "step_progress",
+          "state_value": 0.0,
+          "lime_weight": 7.5e-05,
+          "direction": "supports_decision"
+        },
+        {
+          "feature": "cluster_1_miss_rate",
+          "state_value": 0.52,
+          "lime_weight": -3.4e-05,
+          "direction": "opposes_decision"
+        },
+        {
+          "feature": "cluster_1_uncertainty_shap",
+          "state_value": 0.2565,
+          "lime_weight": -2.5e-05,
+          "direction": "opposes_decision"
+        },
+        {
+          "feature": "synth_fraction",
+          "state_value": 0.0,
+          "lime_weight": 1.6e-05,
+          "direction": "supports_decision"
+        },
+        {
+          "feature": "cluster_0_miss_rate",
+          "state_value": 0.7838,
+          "lime_weight": 1.5e-05,
+          "direction": "supports_decision"
+        },
+        {
+          "feature": "val_macro_f1",
+          "state_value": 0.6283,
+          "lime_weight": -1e-05,
+          "direction": "opposes_decision"
+        },
+        {
+          "feature": "minority_ratio",
+          "state_value": 0.0017,
+          "lime_weight": -3e-06,
+          "direction": "opposes_decision"
+        },
+        {
+          "feature": "cluster_0_uncertainty_shap",
+          "state_value": 0.1206,
+          "lime_weight": 1e-06,
+          "direction": "supports_decision"
+        }
+      ],
+      "summary_text": "Agent 2 chose [ADASYN | Cluster 3 | ratio=0.10] (p=0.023) primarily driven by: step_progress=0.0 (+7.50e-05), synth_fraction=0.0 (+1.60e-05), cluster_0_miss_rate=0.7838 (+1.50e-05)."
+    },
+    "fs_agent_kept": {
+      "agent": "fs_agent",
+      "decision_label": "KEEP feature 'V2'",
+      "predicted_prob": 0.9991,
+      "top_contributions": [
+        {
+          "feature": "global_shap_importance",
+          "state_value": 0.4824,
+          "lime_weight": 0.072716,
+          "direction": "pushes_keep"
+        },
+        {
+          "feature": "selected_fraction",
+          "state_value": 1.0,
+          "lime_weight": 0.004622,
+          "direction": "pushes_keep"
+        },
+        {
+          "feature": "mean_redundancy",
+          "state_value": 0.0228,
+          "lime_weight": -0.004399,
+          "direction": "pushes_prune"
+        },
+        {
+          "feature": "val_macro_f1",
+          "state_value": 0.6283,
+          "lime_weight": -0.003536,
+          "direction": "pushes_prune"
+        },
+        {
+          "feature": "currently_selected",
+          "state_value": 1.0,
+          "lime_weight": 0.002648,
+          "direction": "pushes_keep"
+        },
+        {
+          "feature": "step_progress",
+          "state_value": 0.0,
+          "lime_weight": 0.002138,
+          "direction": "pushes_keep"
+        },
+        {
+          "feature": "val_gmean",
+          "state_value": 0.5314,
+          "lime_weight": -0.000389,
+          "direction": "pushes_prune"
+        }
+      ],
+      "summary_text": "Agent 1 decided [KEEP feature 'V2'] (P(keep)=0.999) driven by: global_shap_importance=0.4824 (+0.073), selected_fraction=1.0 (+0.005), mean_redundancy=0.0228 (-0.004)."
+    },
+    "fs_agent_pruned": {
+      "agent": "fs_agent",
+      "decision_label": "PRUNE feature 'V28'",
+      "predicted_prob": 0.5579,
+      "top_contributions": [
+        {
+          "feature": "global_shap_importance",
+          "state_value": 0.0001,
+          "lime_weight": 0.139861,
+          "direction": "pushes_keep"
+        },
+        {
+          "feature": "currently_selected",
+          "state_value": 1.0,
+          "lime_weight": -0.00827,
+          "direction": "pushes_prune"
+        },
+        {
+          "feature": "selected_fraction",
+          "state_value": 1.0,
+          "lime_weight": -0.007321,
+          "direction": "pushes_prune"
+        },
+        {
+          "feature": "val_macro_f1",
+          "state_value": 0.6283,
+          "lime_weight": -0.005881,
+          "direction": "pushes_prune"
+        },
+        {
+          "feature": "step_progress",
+          "state_value": 0.0,
+          "lime_weight": 0.00442,
+          "direction": "pushes_keep"
+        },
+        {
+          "feature": "mean_redundancy",
+          "state_value": 0.0064,
+          "lime_weight": -0.002625,
+          "direction": "pushes_prune"
+        },
+        {
+          "feature": "val_gmean",
+          "state_value": 0.5314,
+          "lime_weight": -0.000722,
+          "direction": "pushes_prune"
+        }
+      ],
+      "summary_text": "Agent 1 decided [PRUNE feature 'V28'] (P(keep)=0.442) driven by: global_shap_importance=0.0001 (+0.140), currently_selected=1.0 (-0.008), selected_fraction=1.0 (-0.007)."
+    }
+  },
+  "method_3_integrated_gradients_saliency": {
+    "da_agent": {
+      "agent": "da_agent",
+      "decision_label": "ADASYN | Cluster 3 | ratio=0.10",
+      "feature_names": [
+        "cluster_0_miss_rate",
+        "cluster_0_density",
+        "cluster_0_uncertainty_shap",
+        "cluster_1_miss_rate",
+        "cluster_1_density",
+        "cluster_1_uncertainty_shap",
+        "cluster_2_miss_rate",
+        "cluster_2_density",
+        "cluster_2_uncertainty_shap",
+        "cluster_3_miss_rate",
+        "cluster_3_density",
+        "cluster_3_uncertainty_shap",
+        "minority_ratio",
+        "synth_fraction",
+        "step_progress",
+        "val_macro_f1"
+      ],
+      "attributions": [
+        0.001402,
+        0.005067,
+        0.00012,
+        -0.000563,
+        0.002828,
+        -0.001641,
+        -0.0,
+        -8.9e-05,
+        0.0,
+        0.0,
+        -0.000142,
+        -0.0,
+        -6e-06,
+        0.0,
+        0.0,
+        -0.005955
+      ],
+      "top_drivers": [
+        {
+          "feature": "val_macro_f1",
+          "state_value": 0.6283,
+          "attribution": -0.005955
+        },
+        {
+          "feature": "cluster_0_density",
+          "state_value": 0.6881,
+          "attribution": 0.005067
+        },
+        {
+          "feature": "cluster_1_density",
+          "state_value": 0.2678,
+          "attribution": 0.002828
+        },
+        {
+          "feature": "cluster_1_uncertainty_shap",
+          "state_value": 0.2565,
+          "attribution": -0.001641
+        },
+        {
+          "feature": "cluster_0_miss_rate",
+          "state_value": 0.7838,
+          "attribution": 0.001402
+        },
+        {
+          "feature": "cluster_1_miss_rate",
+          "state_value": 0.52,
+          "attribution": -0.000563
+        }
+      ]
+    },
+    "fs_agent": {
+      "agent": "fs_agent",
+      "decision_label": "Selected 6/30 features (80.0% pruned)",
+      "feature_names": [
+        "prev_mask_block",
+        "global_shap_block",
+        "redundancy_block",
+        "step_progress",
+        "val_macro_f1",
+        "val_gmean",
+        "selected_fraction"
+      ],
+      "attributions": [
+        0.006885,
+        0.235549,
+        0.002208,
+        0.0,
+        0.013973,
+        0.003184,
+        0.011978
+      ],
+      "top_drivers": [
+        {
+          "feature": "V2",
+          "decision": "KEEP",
+          "shap_value": 0.4824,
+          "redundancy": 0.0228,
+          "total_saliency": 0.100982
+        },
+        {
+          "feature": "V8",
+          "decision": "KEEP",
+          "shap_value": 0.2185,
+          "redundancy": 0.0094,
+          "total_saliency": 0.057368
+        },
+        {
+          "feature": "V18",
+          "decision": "KEEP",
+          "shap_value": 0.0622,
+          "redundancy": 0.0064,
+          "total_saliency": 0.022796
+        },
+        {
+          "feature": "V6",
+          "decision": "KEEP",
+          "shap_value": 0.0541,
+          "redundancy": 0.0141,
+          "total_saliency": 0.020357
+        },
+        {
+          "feature": "V13",
+          "decision": "KEEP",
+          "shap_value": 0.0483,
+          "redundancy": 0.0039,
+          "total_saliency": 0.018348
+        },
+        {
+          "feature": "V7",
+          "decision": "KEEP",
+          "shap_value": 0.0164,
+          "redundancy": 0.0254,
+          "total_saliency": 0.007232
+        }
+      ]
+    }
+  },
+  "method_4_counterfactuals": {
+    "da_agent": {
+      "agent": "da_agent",
+      "original_decision": "ADASYN | Cluster 3 | ratio=0.10 (p=0.023)",
+      "counterfactual_decision": "NOISE | Cluster 3 | ratio=0.25 (p=0.023)",
+      "found": true,
+      "changes": [
+        {
+          "feature": "val_macro_f1",
+          "from": 0.6283,
+          "to": 0.875,
+          "delta": 0.2467
+        }
+      ],
+      "summary_text": "Counterfactual: Changing val_macro_f1: 0.6283 -> 0.875 (+0.2467) flips Agent 2 from [ADASYN | Cluster 3 | ratio=0.10 (p=0.023)] to [NOISE | Cluster 3 | ratio=0.25 (p=0.023)]."
+    },
+    "fs_agent_kept": {
+      "agent": "fs_agent",
+      "original_decision": "KEEP 'V2' (p=0.999)",
+      "counterfactual_decision": "PRUNE 'V2' (p=0.500)",
+      "found": true,
+      "changes": [
+        {
+          "feature": "global_shap_importance",
+          "from": 0.4824,
+          "to": 0.0,
+          "delta": -0.4824
+        }
+      ],
+      "summary_text": "Counterfactual: Changing global_shap_importance: 0.4824 -> 0.0 (-0.4824) flips Agent 1 from [KEEP 'V2' (p=0.999)] to [PRUNE 'V2' (p=0.500)]."
+    },
+    "fs_agent_pruned": {
+      "agent": "fs_agent",
+      "original_decision": "PRUNE 'V28' (p=0.442)",
+      "counterfactual_decision": "KEEP 'V28' (p=0.532)",
+      "found": true,
+      "changes": [
+        {
+          "feature": "global_shap_importance",
+          "from": 0.0001,
+          "to": 0.025,
+          "delta": 0.0249
+        }
+      ],
+      "summary_text": "Counterfactual: Changing global_shap_importance: 0.0001 -> 0.025 (+0.0249) flips Agent 1 from [PRUNE 'V28' (p=0.442)] to [KEEP 'V28' (p=0.532)]."
+    }
+  },
+  "method_4_surrogate_rules": {
+    "fs_agent": {
+      "agent": "fs_agent",
+      "fidelity": 0.6961,
+      "n_samples": 510,
+      "tree_depth": 3,
+      "rules_text": "|--- global_shap_importance <= 0.0211\n|   |--- selected_fraction <= 0.3333\n|   |   |--- class: 0\n|   |--- selected_fraction >  0.3333\n|   |   |--- mean_redundancy <= 0.0027\n|   |   |   |--- class: 0\n|   |   |--- mean_redundancy >  0.0027\n|   |   |   |--- class: 0\n|--- global_shap_importance >  0.0211\n|   |--- global_shap_importance <= 0.1150\n|   |   |--- selected_fraction <= 0.3333\n|   |   |   |--- class: 1\n|   |   |--- selected_fraction >  0.3333\n|   |   |   |--- class: 1\n|   |--- global_shap_importance >  0.1150\n|   |   |--- val_macro_f1 <= 0.8965\n|   |   |   |--- class: 1\n|   |   |--- val_macro_f1 >  0.8965\n|   |   |   |--- class: 1\n"
+    },
+    "da_agent": {
+      "agent": "da_agent",
+      "fidelity": 0.6471,
+      "n_samples": 17,
+      "tree_depth": 3,
+      "rules_text": "Action Legend:\n  class 2 => SMOTE | Cluster 0 | ratio=0.25\n  class 3 => SMOTE | Cluster 0 | ratio=0.50\n  class 10 => NOISE | Cluster 0 | ratio=0.25\n  class 14 => SMOTE | Cluster 1 | ratio=0.25\n  class 16 => SMOTE | Cluster 1 | ratio=1.00\n  class 37 => SMOTE | Cluster 3 | ratio=0.10\n  class 39 => SMOTE | Cluster 3 | ratio=0.50\n  class 41 => ADASYN | Cluster 3 | ratio=0.10\n  class 44 => ADASYN | Cluster 3 | ratio=1.00\n  class 47 => NOISE | Cluster 3 | ratio=0.50\n\nDecision Rules:\n|--- cluster_0_miss_rate <= 0.5541\n|   |--- cluster_0_uncertainty_shap <= 0.2465\n|   |   |--- cluster_0_miss_rate <= 0.3851\n|   |   |   |--- class: 10\n|   |   |--- cluster_0_miss_rate >  0.3851\n|   |   |   |--- class: 2\n|   |--- cluster_0_uncertainty_shap >  0.2465\n|   |   |--- step_progress <= 0.3333\n|   |   |   |--- class: 3\n|   |   |--- step_progress >  0.3333\n|   |   |   |--- class: 16\n|--- cluster_0_miss_rate >  0.5541\n|   |--- minority_ratio <= 0.0463\n|   |   |--- class: 39\n|   |--- minority_ratio >  0.0463\n|   |   |--- class: 41\n"
+    }
+  },
+  "panel_plot": "C:\\Users\\Saeed\\Desktop\\RL\\results\\final_benchmark\\xai\\fraud__maa2c\\agent_decisions_xai_panel.png"
+}
